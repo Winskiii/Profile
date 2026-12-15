@@ -82,7 +82,7 @@ upsert Project, { slug: "sports-facility-reservation" },
     "Security controls mapped to the OWASP Top 10 2021.",
     "Functional, security and performance tests, with an APDEX score of 0.9 or higher."
   ],
-  repo_url: nil,
+  repo_url: "https://github.com/Winskiii/TA",
   live_url: nil
 
 upsert Project, { slug: "alivia-residence" },
@@ -102,7 +102,7 @@ upsert Project, { slug: "alivia-residence" },
     "Deployment on Cloudflare Workers with a custom domain, connected to Google Search Console.",
     "Asset optimisation and ongoing maintenance."
   ],
-  repo_url: nil,
+  repo_url: "https://github.com/Winskiii/AliviaResidence",
   live_url: "https://aliviaresidence.com"
 
 upsert Project, { slug: "sap-abap-self-study" },
@@ -124,7 +124,7 @@ upsert Project, { slug: "sap-abap-self-study" },
     "RFC and BAPI calls",
     "Data Dictionary objects"
   ],
-  repo_url: nil,
+  repo_url: "https://github.com/Winskiii/sap-abap-portfolio",
   live_url: nil
 
 upsert Project, { slug: "road-damage-detection-app" },
@@ -141,8 +141,8 @@ upsert Project, { slug: "road-damage-detection-app" },
   built: [
     "Integration with the Roboflow API and the Gemini API for in-depth road damage analysis."
   ],
-  repo_url: nil,
-  live_url: nil
+  repo_url: "https://github.com/Winskiii/FP-PPB",
+  live_url: "https://drive.google.com/file/d/1HUqDVVYkMxYvdkNyj7Xs_1r-fMY4RLeX/view?usp=sharing"
 
 upsert Project, { slug: "traffic-accident-severity" },
   title: "Traffic Accident Severity Prediction",
@@ -159,8 +159,8 @@ upsert Project, { slug: "traffic-accident-severity" },
     "Classification models for accident severity.",
     "Trained and evaluated on the Kaggle \"Road Safety Analysis\" dataset (78,000+ records)."
   ],
-  repo_url: nil,
-  live_url: nil
+  repo_url: "https://github.com/Winskiii/Road-Safety",
+  live_url: "https://shorturl.at/SDRM9"
 
 upsert Project, { slug: "palm-oil-ripeness-detection" },
   title: "Palm Oil Ripeness Detection",
@@ -178,8 +178,8 @@ upsert Project, { slug: "palm-oil-ripeness-detection" },
     "Hyperparameter tuning with Ray Tune.",
     "mAP50 of 0.76 on the test set."
   ],
-  repo_url: nil,
-  live_url: nil
+  repo_url: "https://github.com/Winskiii/FP-PDST",
+  live_url: "https://drive.google.com/file/d/1iYcjn7jUFJxxg4UAH10o229-rHZhCdWl/view?usp=sharing"
 
 upsert Project, { slug: "ar-waste-sorting-game" },
   title: "AR Waste Sorting Game",
@@ -197,8 +197,8 @@ upsert Project, { slug: "ar-waste-sorting-game" },
     "Throwing physics with CANNON.js.",
     "Scoring based on detecting the waste type."
   ],
-  repo_url: nil,
-  live_url: nil
+  repo_url: "https://github.com/Winskiii/Bin",
+  live_url: "https://drive.google.com/file/d/10VW6omZSKhUtXAfU0InQ-8V12Avwv8yR/view?usp=sharing"
 
 # ---------------------------------------------------------------------------
 # Skills (plain grouped lists, no levels)

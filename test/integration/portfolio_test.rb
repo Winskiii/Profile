@@ -89,13 +89,25 @@ class PortfolioTest < ActionDispatch::IntegrationTest
     end
   end
 
-  test "GET /projects/:slug renders project detail and placeholder screenshot block" do
+  test "GET /projects/:slug renders project detail with screenshot or placeholder block" do
     get project_path(@project)
     assert_response :success
 
     assert_select "h1", "Alivia Residence Website"
     assert_select "a[href=?]", "https://aliviaresidence.com"
-    assert_select ".shot .todo-box", /projects\/alivia-residence\.jpg/
+    assert_select ".shot img"
+
+    Dir.mktmpdir do |empty_dir|
+      original_root = AssetPresenceHelper.images_root
+      begin
+        AssetPresenceHelper.images_root = Pathname.new(empty_dir)
+        get project_path(@project)
+        assert_response :success
+        assert_select ".shot .todo-box", /projects\/alivia-residence\.jpg/
+      ensure
+        AssetPresenceHelper.images_root = original_root
+      end
+    end
   end
 
   test "GET /projects/:slug returns 404 for unknown slug" do

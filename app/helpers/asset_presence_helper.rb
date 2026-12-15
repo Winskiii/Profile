@@ -38,6 +38,19 @@ module AssetPresenceHelper
     end
   end
 
+  def project_image_asset_path(project)
+    projects_dir = Pathname.new(AssetPresenceHelper.images_root).join("projects")
+    return nil unless Dir.exist?(projects_dir)
+
+    match = Dir.children(projects_dir).sort.find do |name|
+      File.basename(name, ".*") == project.slug &&
+        FRAME_EXTENSIONS.include?(File.extname(name).downcase) &&
+        File.file?(projects_dir.join(name))
+    end
+
+    match ? "projects/#{match}" : nil
+  end
+
   def resume_available?
     File.file?(Rails.root.join("public/resume.pdf"))
   end
