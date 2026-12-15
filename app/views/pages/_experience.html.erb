@@ -1,0 +1,46 @@
+<section id="experience" class="section" aria-labelledby="experience-heading" data-controller="reveal">
+  <div class="wrap grid-12">
+    <%= render "shared/section_label", number: "02", title: "Experience" %>
+
+    <div class="section__body">
+      <h2 id="experience-heading" class="sr-only">Experience</h2>
+
+      <div>
+        <% @experiences.each do |exp| %>
+          <article class="row">
+            <div class="row__meta">
+              <p class="mono row__date <%= "now" if exp.current? %>">
+                <%= format_date_range(exp.starts_on, exp.ends_on, current: exp.current?) %>
+              </p>
+              <p class="label">
+                <%= [ exp.employment_type, exp.location ].compact_blank.join(" · ") %>
+              </p>
+              <% if exp.url.present? %>
+                <p class="mono mt-2">
+                  <%= link_to exp.url, class: "link inline-flex items-baseline gap-1", target: "_blank", rel: "noopener noreferrer" do %>
+                    <span><%= exp.url.sub(%r{\Ahttps?://}, "").chomp("/") %></span>
+                    <%= external_mark %>
+                  <% end %>
+                </p>
+              <% end %>
+            </div>
+
+            <div>
+              <h3 class="row__title">
+                <%= exp.role %> <span class="at">at</span> <%= exp.company %>
+              </h3>
+
+              <% if exp.bullets.present? %>
+                <ul class="dash-list row__body">
+                  <% exp.bullets.each do |bullet| %>
+                    <li><%= bullet %></li>
+                  <% end %>
+                </ul>
+              <% end %>
+            </div>
+          </article>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</section>

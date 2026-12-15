@@ -1,0 +1,33 @@
+# Site-wide settings. Loaded via Rails.application.config_for(:site)
+# and exposed as `Site` (see config/initializers/site.rb).
+shared:
+  name: "Winston Juliand Sitranata"
+  short_name: "Winston Sitranata"
+  role_line: "SAP ABAP Developer & Full-Stack Web Developer"
+  tagline: "I write SAP ABAP reports for finance teams and build web apps end to end, from the database to the domain name."
+  description: "Winston Juliand Sitranata is an SAP ABAP developer and full-stack web developer from Central Java, Indonesia. Computer Science, ITS Surabaya."
+  open_to: "SAP consulting roles where I can sit between the technical build and the business process."
+  email: "winstonjuliand@gmail.com"
+  location_label: "Central Java, ID"
+  time_zone: "Asia/Jakarta"
+  time_zone_label: "WIB"
+  linkedin_url: "https://linkedin.com/in/winston-sitranata"
+  github_url: "https://github.com/Winskiii"
+  # Only the wa.me link is ever rendered, never the raw number.
+  whatsapp_url: "https://wa.me/6287784522977"
+  # About section (first person, plain language). One string per paragraph.
+  about:
+    - "I studied Computer Science at Institut Teknologi Sepuluh Nopember (ITS) in Surabaya and finished with a GPA of 3.36/4.00. Now I'm IT staff at Duniatex Group, writing SAP ABAP finance reports: payment proposals and payment transactions built on REGUP, LFA1 and ACDOCA."
+    - "Before that I built a production real estate website and looked after it from the first component to the custom domain, and I wrote Secure SDLC guidelines for a PLN subsidiary. On my own time I work through the SAP BTP ABAP Environment."
+    - "Next, I want SAP consulting work: sitting between the code and the business process it serves. Away from the desk, I've done design, sport and photography since I was a kid."
+  # Off the Clock section intro.
+  off_the_clock: "Photography, design and sport have been part of my life since I was a kid. At ITS I documented student events in photo and video for two terms. Outside work I run, swim, and edit video when a project needs it. A few frames below."
+  # Used for canonical URLs, Open Graph and the sitemap.
+  # TODO: set to your real domain before deploying.
+  base_url: "https://winston-sitranata.example"
+
+development:
+  base_url: "http://localhost:3000"
+
+test:
+  base_url: "http://www.example.com"

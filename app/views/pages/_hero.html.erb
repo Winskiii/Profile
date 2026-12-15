@@ -1,0 +1,63 @@
+<section class="hero" aria-labelledby="hero-heading">
+  <div class="wrap grid-12">
+    <div class="hero__kicker">
+      <p class="label">
+        <span class="label__num">00</span><span class="label__slash" aria-hidden="true">/</span><%= Site.role_line %>
+      </p>
+      <p class="label">
+        ITS Surabaya &middot; B.Sc. Computer Science
+      </p>
+    </div>
+
+    <h1 id="hero-heading" class="hero__name display">
+      <span>Winston</span>
+      <span>Juliand</span>
+      <span><em>Sitranata</em></span>
+    </h1>
+
+    <div class="hero__portrait">
+      <div class="frame">
+        <div class="frame__img">
+          <%= image_or_todo "winston.jpg",
+                alt: "Portrait of #{Site.name}",
+                todo_label: "TODO: add photo (winston.jpg)",
+                width: 800,
+                height: 1000,
+                fetchpriority: "high",
+                decoding: "async" %>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero__intro">
+      <p class="hero__role"><%= Site.role_line %></p>
+      <p class="mt-4 measure muted"><%= Site.tagline %></p>
+
+      <div class="hero__links">
+        <a href="#contact" class="link-plain">
+          <span>Get in touch</span>
+          <%= arrow_mark %>
+        </a>
+        <%= link_to resume_path, class: "link-plain", data: { turbo: false } do %>
+          <span>Download résumé</span>
+          <%= arrow_mark %>
+        <% end %>
+      </div>
+    </div>
+
+    <dl class="facts">
+      <div>
+        <dt class="label">Current</dt>
+        <dd>IT Staff (SAP ABAP), Duniatex Group</dd>
+      </div>
+      <div>
+        <dt class="label">Based in</dt>
+        <dd><%= Site.location_label %> (WIB / UTC+7)</dd>
+      </div>
+      <div>
+        <dt class="label">Looking for</dt>
+        <dd><%= Site.open_to %></dd>
+      </div>
+    </dl>
+  </div>
+</section>

@@ -1,0 +1,40 @@
+<section id="organisations" class="section" aria-labelledby="organisations-heading" data-controller="reveal">
+  <div class="wrap grid-12">
+    <%= render "shared/section_label", number: "06", title: "Organisations" %>
+
+    <div class="section__body">
+      <h2 id="organisations-heading" class="sr-only">Organisations</h2>
+
+      <div>
+        <% @organizations.each do |org| %>
+          <article class="row">
+            <div class="row__meta">
+              <p class="mono row__date"><%= org.period_label %></p>
+              <% if org.location.present? %>
+                <p class="label"><%= org.location %></p>
+              <% end %>
+            </div>
+
+            <div>
+              <h3 class="row__title">
+                <%= org.role %> <span class="at">at</span> <%= org.name %>
+              </h3>
+
+              <% if org.description.present? %>
+                <p class="mt-2 measure muted"><%= org.description %></p>
+              <% end %>
+
+              <% if org.bullets.present? %>
+                <ul class="dash-list row__body">
+                  <% org.bullets.each do |bullet| %>
+                    <li><%= bullet %></li>
+                  <% end %>
+                </ul>
+              <% end %>
+            </div>
+          </article>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,52 @@
+<section id="contact" class="contact" aria-labelledby="contact-heading">
+  <div class="wrap grid-12">
+    <%= render "shared/section_label", number: "08", title: "Contact" %>
+
+    <div class="section__body">
+      <h2 id="contact-heading" class="h2">Get in <em>touch</em>.</h2>
+
+      <p class="mt-5">
+        <a href="mailto:<%= Site.email %>" class="contact__email link"><%= Site.email %></a>
+      </p>
+
+      <div class="contact__grid">
+        <div>
+          <p class="muted measure">
+            Open to <%= Site.open_to %> If you are hiring for an SAP consulting, ABAP or full-stack role, send a note or reach out directly.
+          </p>
+
+          <ul class="contact__links mt-8">
+            <li>
+              <a href="<%= Site.whatsapp_url %>" target="_blank" rel="noopener noreferrer">
+                <span>Chat on WhatsApp</span>
+                <span class="mono inline-flex items-baseline gap-1">Open chat <%= external_mark %></span>
+              </a>
+            </li>
+            <li>
+              <a href="<%= Site.linkedin_url %>" target="_blank" rel="noopener noreferrer">
+                <span>LinkedIn</span>
+                <span class="mono inline-flex items-baseline gap-1">/in/winston-sitranata <%= external_mark %></span>
+              </a>
+            </li>
+            <li>
+              <a href="<%= Site.github_url %>" target="_blank" rel="noopener noreferrer">
+                <span>GitHub</span>
+                <span class="mono inline-flex items-baseline gap-1">@Winskiii <%= external_mark %></span>
+              </a>
+            </li>
+            <li>
+              <%= link_to resume_path, data: { turbo: false } do %>
+                <span>Résumé (PDF)</span>
+                <span class="mono inline-flex items-baseline gap-1">Download <%= arrow_mark %></span>
+              <% end %>
+            </li>
+          </ul>
+        </div>
+
+        <div id="contact_form">
+          <%= render "messages/form", message: @message, sent: false %>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

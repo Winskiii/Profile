@@ -1,0 +1,130 @@
+require "test_helper"
+require "tmpdir"
+
+class PortfolioTest < ActionDispatch::IntegrationTest
+  setup do
+    @experience = Experience.create!(
+      company: "Duniatex Group",
+      role: "IT Staff",
+      location: "Jawa Tengah",
+      employment_type: "Full-time",
+      starts_on: Date.new(2026, 12, 1),
+      current: true,
+      bullets: [ "Built SAP ABAP finance reporting program using REGUP, LFA1 and ACDOCA." ],
+      position: 1
+    )
+    @project = Project.create!(
+      title: "Alivia Residence Website",
+      slug: "alivia-residence",
+      summary: "Production real estate site running on Cloudflare Workers.",
+      description: "Full lifecycle real estate site.",
+      role: "Internship",
+      year: 2026,
+      kind: :web,
+      tags: [ "React", "Vite" ],
+      stack: [ "React", "Vite", "Cloudflare Workers" ],
+      built: [ "Listings and mortgage calculator." ],
+      live_url: "https://aliviaresidence.com",
+      featured: true,
+      position: 1
+    )
+    @skill_group = SkillGroup.create!(name: "SAP", items: [ "SAP ABAP", "Open SQL" ], position: 1)
+    @education = Education.create!(
+      school: "Institut Teknologi Sepuluh Nopember",
+      degree: "Bachelor of Computer Science",
+      location: "Surabaya",
+      starts_on: Date.new(2022, 7, 1),
+      ends_on: Date.new(2026, 10, 1),
+      note: "GPA 3.36 / 4.00",
+      position: 1
+    )
+    @organization = Organization.create!(
+      name: "HMTC ITS",
+      role: "Deputy Head of Documentation Bureau",
+      location: "Surabaya",
+      period_label: "Aug 2024 – Jan 2026",
+      position: 1
+    )
+  end
+
+  test "GET / renders all sections, security headers, and hides raw phone number" do
+    get root_path
+    assert_response :success
+
+    assert_select "h1", /Winston/
+    assert_select "#about"
+    assert_select "#experience", /Duniatex Group/
+    assert_select "#work", /Alivia Residence Website/
+    assert_select "#skills", /SAP ABAP/
+    assert_select "#education", /Institut Teknologi Sepuluh Nopember/
+    assert_select "#organisations", /HMTC ITS/
+    assert_select "#off-the-clock"
+    assert_select "#contact"
+
+    # Raw phone number must never appear as visible text; only wa.me link is exposed.
+    assert_no_match(/087784522977/, response.body)
+    assert_select "a[href=?]", "https://wa.me/6287784522977"
+
+    # Security headers & CSP
+    csp = response.headers["Content-Security-Policy"]
+    assert_includes csp, "default-src 'self'"
+    assert_includes csp, "object-src 'none'"
+    assert_includes csp, "frame-ancestors 'none'"
+    assert_equal "DENY", response.headers["X-Frame-Options"]
+  end
+
+  test "GET / renders cleanly when winston.jpg is missing and frames folder is empty" do
+    Dir.mktmpdir do |empty_dir|
+      FileUtils.mkdir_p(File.join(empty_dir, "frames"))
+      original_root = AssetPresenceHelper.images_root
+      begin
+        AssetPresenceHelper.images_root = Pathname.new(empty_dir)
+        get root_path
+        assert_response :success
+        assert_select ".hero__portrait .todo-box", /TODO: add photo/
+        assert_select "#off-the-clock .todo-box", /TODO: add photos/
+      ensure
+        AssetPresenceHelper.images_root = original_root
+      end
+    end
+  end
+
+  test "GET /projects/:slug renders project detail and placeholder screenshot block" do
+    get project_path(@project)
+    assert_response :success
+
+    assert_select "h1", "Alivia Residence Website"
+    assert_select "a[href=?]", "https://aliviaresidence.com"
+    assert_select ".shot .todo-box", /projects\/alivia-residence\.jpg/
+  end
+
+  test "GET /projects/:slug returns 404 for unknown slug" do
+    get project_path(slug: "does-not-exist")
+    assert_response :not_found
+  end
+
+  test "GET /resume sends resume.pdf as a PDF attachment" do
+    get resume_path
+    assert_response :success
+    assert_equal "application/pdf", response.media_type
+    assert_match(/attachment; filename="Winston-Juliand-Sitranata-Resume\.pdf"/, response.headers["Content-Disposition"])
+  end
+
+  test "GET /sitemap.xml renders valid XML with root and project URLs" do
+    get sitemap_path
+    assert_response :success
+    assert_equal "application/xml", response.media_type
+    assert_includes response.body, "<loc>http://www.example.com/</loc>"
+    assert_includes response.body, "<loc>http://www.example.com/projects/alivia-residence</loc>"
+  end
+
+  test "custom 404 and 500 error routes render in the site design" do
+    get "/404"
+    assert_response :not_found
+    assert_select "h1", /does not exist/i
+
+    get "/500"
+    assert_response :internal_server_error
+    assert_select "h1", /Something went wrong/i
+  end
+end

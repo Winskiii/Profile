@@ -1,0 +1,136 @@
+<% content_for :title, @project.title %>
+<% content_for :description, @project.summary %>
+
+<article>
+  <header class="project-head">
+    <div class="wrap grid-12">
+      <div class="col-span-12">
+        <%= link_to root_path(anchor: "work"), class: "link mono inline-flex items-baseline gap-2" do %>
+          <%= back_mark %>
+          <span>Selected work</span>
+        <% end %>
+
+        <div class="mt-8 flex flex-wrap items-baseline justify-between gap-4 border-t border-ink pt-4">
+          <p class="label">
+            <span class="label__num"><%= format("%02d", @project.position) %></span><span class="label__slash" aria-hidden="true">/</span><%= @project.kind_label %><% if @project.featured? %> &middot; Featured<% end %>
+          </p>
+          <p class="mono muted"><%= @project.year || "Year: TODO" %></p>
+        </div>
+
+        <h1 class="h1 mt-6"><%= @project.title %></h1>
+        <p class="lede mt-6 measure muted"><%= @project.summary %></p>
+      </div>
+    </div>
+  </header>
+
+  <section class="wrap pb-12" aria-label="Project preview">
+    <div class="shot">
+      <% if asset_image_exists?(@project.image_path) %>
+        <%= image_tag @project.image_path, alt: "Screenshot of #{@project.title}", decoding: "async" %>
+      <% else %>
+        <div class="todo-box" role="img" aria-label="Screenshot placeholder for <%= @project.title %>">
+          TODO: add screenshot at app/assets/images/<%= @project.image_path %>
+        </div>
+      <% end %>
+    </div>
+  </section>
+
+  <section class="section" aria-label="Project details">
+    <div class="wrap grid-12">
+      <aside class="section__label">
+        <dl class="spec">
+          <div>
+            <dt class="label">Year</dt>
+            <dd class="mono">
+              <% if @project.year.present? %>
+                <%= @project.year %>
+              <% else %>
+                <span class="todo">TODO: add year</span>
+              <% end %>
+            </dd>
+          </div>
+
+          <div>
+            <dt class="label">Role</dt>
+            <dd>
+              <% if @project.role.present? %>
+                <%= @project.role %>
+              <% else %>
+                <span class="todo">TODO: add role</span>
+              <% end %>
+            </dd>
+          </div>
+
+          <div>
+            <dt class="label">Stack</dt>
+            <dd>
+              <ul class="skills__items">
+                <% (@project.stack.presence || @project.tags).each do |tech| %>
+                  <li><%= tech %></li>
+                <% end %>
+              </ul>
+            </dd>
+          </div>
+
+          <div>
+            <dt class="label">Links</dt>
+            <dd class="flex flex-col gap-2 mt-1">
+              <% if @project.live_url.present? %>
+                <%= link_to @project.live_url, class: "link mono inline-flex items-baseline gap-1", target: "_blank", rel: "noopener noreferrer" do %>
+                  <span>Live site</span>
+                  <%= external_mark %>
+                <% end %>
+              <% end %>
+
+              <% if @project.repo_url.present? %>
+                <%= link_to @project.repo_url, class: "link mono inline-flex items-baseline gap-1", target: "_blank", rel: "noopener noreferrer" do %>
+                  <span>Source code</span>
+                  <%= external_mark %>
+                <% end %>
+              <% else %>
+                <span class="todo">TODO: add repository link</span>
+              <% end %>
+            </dd>
+          </div>
+        </dl>
+      </aside>
+
+      <div class="section__body section__body--narrow">
+        <h2 class="label">Overview</h2>
+        <p class="mt-4 measure"><%= @project.description.presence || @project.summary %></p>
+
+        <% if @project.built.present? %>
+          <h2 class="label mt-12">What I built</h2>
+          <ul class="dash-list mt-4 measure">
+            <% @project.built.each do |item| %>
+              <li><%= item %></li>
+            <% end %>
+          </ul>
+        <% end %>
+      </div>
+    </div>
+  </section>
+
+  <% if @previous_project || @next_project %>
+    <nav class="section" aria-label="Other projects">
+      <div class="wrap grid-12 gap-y-8">
+        <div class="col-span-12 sm:col-span-6">
+          <% if @previous_project %>
+            <p class="label">Previous</p>
+            <%= link_to project_path(@previous_project), class: "h3 link mt-2 inline-block" do %>
+              <%= @previous_project.title %>
+            <% end %>
+          <% end %>
+        </div>
+        <div class="col-span-12 sm:col-span-6 sm:text-right">
+          <% if @next_project %>
+            <p class="label">Next</p>
+            <%= link_to project_path(@next_project), class: "h3 link mt-2 inline-block" do %>
+              <%= @next_project.title %>
+            <% end %>
+          <% end %>
+        </div>
+      </div>
+    </nav>
+  <% end %>
+</article>

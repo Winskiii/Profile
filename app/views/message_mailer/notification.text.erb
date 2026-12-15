@@ -1,0 +1,6 @@
+New contact form message from <%= @message.name %> (<%= @message.email %>):
+
+<%= @message.body %>
+
+--
+Sent via <%= Site.base_url %> at <%= @message.created_at %>

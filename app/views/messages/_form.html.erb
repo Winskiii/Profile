@@ -1,0 +1,74 @@
+<% if local_assigns[:sent] %>
+  <div class="form-status" role="status" aria-live="polite">
+    <p class="label">Message received</p>
+    <p class="lede mt-3">Thanks for reaching out. I've saved your note and will reply by email.</p>
+    <p class="mt-6">
+      <%= link_to "Send another message", root_path(anchor: "contact"), class: "link mono" %>
+    </p>
+  </div>
+<% else %>
+  <%= form_with model: message, url: messages_path, data: { turbo: true } do |f| %>
+    <% if local_assigns[:rate_limited] %>
+      <div class="form-status mb-8" role="alert">
+        <p class="label">Rate limit reached</p>
+        <p class="mt-2 muted">Too many messages from this connection. Please wait a few minutes or email <%= Site.email %> directly.</p>
+      </div>
+    <% end %>
+
+    <%# Honeypot field: hidden off-screen for humans, traps naive bots. %>
+    <div class="hp" aria-hidden="true">
+      <%= label_tag :website, "Website" %>
+      <%= text_field_tag :website, nil, tabindex: -1, autocomplete: "off" %>
+    </div>
+
+    <div class="field">
+      <%= f.label :name, "Name", class: "label" %>
+      <%= f.text_field :name,
+            required: true,
+            maxlength: 100,
+            autocomplete: "name",
+            placeholder: "Your name",
+            class: "field__input",
+            aria: { invalid: message.errors[:name].any? } %>
+      <% if message.errors[:name].any? %>
+        <p class="field__error"><%= message.errors.full_messages_for(:name).first %></p>
+      <% end %>
+    </div>
+
+    <div class="field">
+      <%= f.label :email, "Email", class: "label" %>
+      <%= f.email_field :email,
+            required: true,
+            maxlength: 254,
+            autocomplete: "email",
+            placeholder: "you@company.com",
+            class: "field__input",
+            aria: { invalid: message.errors[:email].any? } %>
+      <% if message.errors[:email].any? %>
+        <p class="field__error"><%= message.errors.full_messages_for(:email).first %></p>
+      <% end %>
+    </div>
+
+    <div class="field">
+      <%= f.label :body, "Message", class: "label" %>
+      <%= f.text_area :body,
+            required: true,
+            minlength: 10,
+            maxlength: 5000,
+            rows: 5,
+            placeholder: "Role, project or question…",
+            class: "field__input",
+            aria: { invalid: message.errors[:body].any? } %>
+      <% if message.errors[:body].any? %>
+        <p class="field__error"><%= message.errors.full_messages_for(:body).first %></p>
+      <% end %>
+    </div>
+
+    <div class="mt-8">
+      <%= f.button type: "submit", class: "btn" do %>
+        <span>Send message</span>
+        <%= arrow_mark %>
+      <% end %>
+    </div>
+  <% end %>
+<% end %>

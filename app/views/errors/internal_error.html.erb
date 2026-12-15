@@ -1,0 +1,21 @@
+<% content_for :title, "Something went wrong" %>
+
+<section class="section border-t-0" aria-labelledby="error-heading">
+  <div class="wrap grid-12">
+    <%= render "shared/section_label", number: "500", title: "Server error" %>
+
+    <div class="section__body section__body--narrow">
+      <h1 id="error-heading" class="h1">Something went <em>wrong</em>.</h1>
+      <p class="mt-6 measure muted">
+        An unexpected error occurred on the server. If you were trying to get in touch, you can email me directly at
+        <a href="mailto:<%= Site.email %>" class="link"><%= Site.email %></a>.
+      </p>
+      <p class="mt-8">
+        <%= link_to root_path, class: "link-plain" do %>
+          <%= back_mark %>
+          <span>Return to home</span>
+        <% end %>
+      </p>
+    </div>
+  </div>
+</section>

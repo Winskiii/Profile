@@ -1,0 +1,8 @@
+# Optional captions for the "Off the Clock" photography section.
+# Key = filename inside app/assets/images/frames/, value = one-line caption.
+# Frames without a caption show only their number ("Fig. 03").
+#
+# Example:
+#   frame-01.jpg: "Morning run, Simpang Lima, Semarang"
+#   frame-04.jpg: "HMTC field day, ITS"
+{}

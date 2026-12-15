@@ -1,0 +1,13 @@
+<footer class="site-footer border-t border-rule">
+  <div class="wrap flex flex-wrap items-baseline justify-between gap-x-8 gap-y-3">
+    <p class="mono muted">
+      &copy; <%= Time.current.year %> <%= Site.name %>. Built with Ruby on Rails.
+    </p>
+    <div class="flex items-baseline gap-6 mono">
+      <%= link_to "Résumé", resume_path, class: "link", data: { turbo: false } %>
+      <%= link_to "GitHub", Site.github_url, class: "link", target: "_blank", rel: "noopener noreferrer" %>
+      <%= link_to "LinkedIn", Site.linkedin_url, class: "link", target: "_blank", rel: "noopener noreferrer" %>
+      <a href="#top" class="link">Top</a>
+    </div>
+  </div>
+</footer>

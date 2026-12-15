@@ -1,0 +1,37 @@
+<section id="off-the-clock" class="section" aria-labelledby="off-the-clock-heading" data-controller="reveal">
+  <div class="wrap grid-12">
+    <%= render "shared/section_label", number: "07", title: "Off the Clock" %>
+
+    <div class="section__body">
+      <h2 id="off-the-clock-heading" class="sr-only">Off the Clock</h2>
+
+      <p class="lede measure"><%= Site.off_the_clock %></p>
+
+      <% frames = photography_frames %>
+      <% if frames.any? %>
+        <div class="frames">
+          <% frames.each do |frame| %>
+            <figure class="frames__item">
+              <%= image_tag frame[:asset_path],
+                    alt: frame[:caption] || "Photograph frame #{frame[:number]} by #{Site.name}",
+                    loading: "lazy",
+                    decoding: "async" %>
+              <figcaption class="frames__caption">
+                <b>Fig. <%= frame[:number] %></b>
+                <% if frame[:caption].present? %>
+                  <span><%= frame[:caption] %></span>
+                <% end %>
+              </figcaption>
+            </figure>
+          <% end %>
+        </div>
+      <% else %>
+        <div class="mt-8">
+          <div class="todo-box" role="img" aria-label="Photography placeholder">
+            TODO: add photos to app/assets/images/frames/
+          </div>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</section>

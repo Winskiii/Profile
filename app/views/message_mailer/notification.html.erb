@@ -1,0 +1,5 @@
+<p><strong>From:</strong> <%= @message.name %> (&lt;<%= @message.email %>&gt;)</p>
+<hr>
+<%= simple_format(@message.body) %>
+<hr>
+<p style="color:#6B655A;font-size:12px;">Received at <%= @message.created_at %> via <%= Site.base_url %></p>

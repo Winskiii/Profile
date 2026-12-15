@@ -1,0 +1,41 @@
+<section id="education" class="section" aria-labelledby="education-heading" data-controller="reveal">
+  <div class="wrap grid-12">
+    <%= render "shared/section_label", number: "05", title: "Education" %>
+
+    <div class="section__body">
+      <h2 id="education-heading" class="sr-only">Education</h2>
+
+      <div>
+        <% @educations.each do |edu| %>
+          <article class="row">
+            <div class="row__meta">
+              <p class="mono row__date">
+                <%= format_date_range(edu.starts_on, edu.ends_on).presence || edu.degree %>
+              </p>
+              <% if edu.location.present? %>
+                <p class="label"><%= edu.location %></p>
+              <% end %>
+            </div>
+
+            <div>
+              <h3 class="row__title"><%= edu.school %></h3>
+              <% if edu.starts_on.present? %>
+                <p class="mt-2 muted">
+                  <%= edu.degree %><% if edu.note.present? %> &mdash; <span class="text-ink"><%= edu.note %></span><% end %>
+                </p>
+              <% end %>
+
+              <% if edu.highlights.present? %>
+                <ul class="skills__items mt-3 measure">
+                  <% edu.highlights.each do |course| %>
+                    <li><%= course %></li>
+                  <% end %>
+                </ul>
+              <% end %>
+            </div>
+          </article>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</section>

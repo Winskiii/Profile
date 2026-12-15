@@ -1,0 +1,22 @@
+<section id="skills" class="section" aria-labelledby="skills-heading" data-controller="reveal">
+  <div class="wrap grid-12">
+    <%= render "shared/section_label", number: "04", title: "Skills" %>
+
+    <div class="section__body">
+      <h2 id="skills-heading" class="sr-only">Skills</h2>
+
+      <div class="skills">
+        <% @skill_groups.each do |group| %>
+          <div class="skills__group">
+            <h3 class="skills__name"><%= group.name %></h3>
+            <ul class="skills__items">
+              <% group.items.each do |item| %>
+                <li><%= item %></li>
+              <% end %>
+            </ul>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</section>

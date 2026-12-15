@@ -1,0 +1,20 @@
+<% content_for :title, "Page not found" %>
+
+<section class="section border-t-0" aria-labelledby="error-heading">
+  <div class="wrap grid-12">
+    <%= render "shared/section_label", number: "404", title: "Not found" %>
+
+    <div class="section__body section__body--narrow">
+      <h1 id="error-heading" class="h1">This page does not <em>exist</em>.</h1>
+      <p class="mt-6 measure muted">
+        The address may have moved, or there was a typo in the link. Everything is on the home page or under Selected Work.
+      </p>
+      <p class="mt-8">
+        <%= link_to root_path, class: "link-plain" do %>
+          <%= back_mark %>
+          <span>Return to home</span>
+        <% end %>
+      </p>
+    </div>
+  </div>
+</section>

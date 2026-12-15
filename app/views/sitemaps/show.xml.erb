@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc><%= @base_url %>/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+  </url>
+<% @projects.each do |project| %>
+  <url>
+    <loc><%= @base_url %><%= project_path(project) %></loc>
+    <lastmod><%= project.updated_at.utc.iso8601 %></lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+<% end %>
+</urlset>

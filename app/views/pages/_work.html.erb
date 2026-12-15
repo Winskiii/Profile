@@ -1,0 +1,62 @@
+<section id="work" class="section" aria-labelledby="work-heading" data-controller="reveal">
+  <div class="wrap grid-12">
+    <%= render "shared/section_label", number: "03", title: "Selected Work" %>
+
+    <div class="section__body">
+      <h2 id="work-heading" class="sr-only">Selected Work</h2>
+
+      <% if @lead_project %>
+        <%= link_to project_path(@lead_project), class: "lead-project" do %>
+          <div class="flex flex-wrap items-baseline justify-between gap-4">
+            <p class="label">
+              <span class="label__num">01</span><span class="label__slash" aria-hidden="true">/</span>Featured &middot; <%= @lead_project.kind_label %>
+            </p>
+            <p class="mono muted"><%= @lead_project.year || "—" %></p>
+          </div>
+
+          <h3 class="h2 lead-project__title"><%= @lead_project.title %></h3>
+          <p class="measure muted"><%= @lead_project.summary %></p>
+
+          <div class="mt-6 flex flex-wrap items-baseline justify-between gap-4">
+            <ul class="tags" aria-label="Technologies">
+              <% @lead_project.tags.each do |tag| %>
+                <li><%= tag %></li>
+              <% end %>
+            </ul>
+            <span class="mono inline-flex items-baseline gap-2">
+              Read project notes <%= arrow_mark %>
+            </span>
+          </div>
+        <% end %>
+      <% end %>
+
+      <ol class="index" start="2">
+        <% @index_projects.each_with_index do |project, idx| %>
+          <li>
+            <%= link_to project_path(project), class: "index__row" do %>
+              <span class="mono index__num"><%= format("%02d", idx + 2) %></span>
+
+              <div class="index__main">
+                <h3 class="index__title"><%= project.title %></h3>
+                <p class="index__summary"><%= project.summary %></p>
+              </div>
+
+              <ul class="tags index__tags" aria-label="Technologies">
+                <% if project.featured? %>
+                  <li class="text-accent">Featured</li>
+                <% end %>
+                <% project.tags.each do |tag| %>
+                  <li><%= tag %></li>
+                <% end %>
+              </ul>
+
+              <span class="mono index__year"><%= project.year || "—" %></span>
+
+              <span class="index__arrow" aria-hidden="true"><%= arrow_mark %></span>
+            <% end %>
+          </li>
+        <% end %>
+      </ol>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,13 @@
+<section id="about" class="section" aria-labelledby="about-heading" data-controller="reveal">
+  <div class="wrap grid-12">
+    <%= render "shared/section_label", number: "01", title: "About" %>
+
+    <div class="section__body section__body--narrow">
+      <h2 id="about-heading" class="sr-only">About</h2>
+
+      <% Site.about.each_with_index do |paragraph, idx| %>
+        <p class="<%= idx.zero? ? "lede" : "mt-6 measure muted" %>"><%= paragraph %></p>
+      <% end %>
+    </div>
+  </div>
+</section>

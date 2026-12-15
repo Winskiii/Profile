@@ -1,0 +1,269 @@
+# Idempotent content seeds. Edit the content here and re-run:
+#
+#   bin/rails db:seed
+#
+# Every record is matched on a natural key with find_or_initialize_by, so
+# re-running updates existing rows instead of creating duplicates.
+# Leave unknown values as nil: the views render a visible TODO for them.
+
+def upsert(model, key, attrs)
+  record = model.find_or_initialize_by(key)
+  record.assign_attributes(attrs)
+  record.save!
+  record
+end
+
+# ---------------------------------------------------------------------------
+# Experience (newest first)
+# ---------------------------------------------------------------------------
+upsert Experience, { company: "Duniatex Group", role: "IT Staff" },
+  location: "Jawa Tengah",
+  employment_type: "Full-time",
+  starts_on: Date.new(2026, 12, 1),
+  ends_on: nil,
+  current: true,
+  url: nil,
+  summary: "SAP ABAP reporting for finance.",
+  position: 1,
+  bullets: [
+    "Built and enhanced a custom SAP ABAP reporting program for Payment Proposal and Payment Transaction reports.",
+    "Pulled payment, vendor and accounting data from the standard tables REGUP, LFA1 and ACDOCA using Open SQL and internal tables.",
+    "Designed and customised an ALV report using ALV Function Modules with 12 output fields, including Company Code, Payment Order, vendor information, Document Number, Amount, Currency, Payment Date and Payment Document.",
+    "Added selection-screen filters (Company Code, Payment Order, Run Date, Identification ID, Vendor Number), Payment Order number formatting and vendor master data lookups."
+  ]
+
+upsert Experience, { company: "Alivia Residence", role: "Intern" },
+  location: "Semarang",
+  employment_type: "Internship",
+  starts_on: Date.new(2026, 1, 1),
+  ends_on: Date.new(2026, 7, 1),
+  current: false,
+  url: "https://aliviaresidence.com",
+  summary: "Designed, built and shipped the company's real estate website.",
+  position: 2,
+  bullets: [
+    "Designed and built the production real estate website in React, Vite, Tailwind CSS and Framer Motion: listings, unit specs, a mortgage calculator, image galleries and WhatsApp inquiries.",
+    "Set up SEO with React Router, React Helmet Async, per-page metadata, canonical URLs, a sitemap, robots.txt and Open Graph tags.",
+    "Deployed on Cloudflare Workers with a custom domain and connected Google Search Console.",
+    "Owned the whole lifecycle: front end, asset optimisation, deployment, domain setup and maintenance."
+  ]
+
+upsert Experience, { company: "PT PLN Nusantara Power", role: "Intern" },
+  location: "Surabaya",
+  employment_type: "Internship",
+  starts_on: Date.new(2025, 9, 1),
+  ends_on: Date.new(2025, 11, 1),
+  current: false,
+  url: nil,
+  summary: "Security governance for the software development lifecycle.",
+  position: 3,
+  bullets: [
+    "Wrote Secure SDLC (SSDLC) guidelines for a Generation Company Subholding of PT PLN (Persero).",
+    "Added security controls to the forms teams fill in when requesting and developing applications."
+  ]
+
+# ---------------------------------------------------------------------------
+# Selected work
+# ---------------------------------------------------------------------------
+upsert Project, { slug: "sports-facility-reservation" },
+  title: "Sports Facility Reservation Website",
+  kind: :web,
+  year: nil, # TODO: add year
+  featured: true,
+  position: 1,
+  summary: "A responsive booking site with layered front-end security, checked against the OWASP Top 10 2021.",
+  description: "A reservation website for sports facilities, built with Next.js 14, TypeScript and Chakra UI. The focus was security on the front end: several layers of protection mapped to the OWASP Top 10 2021, then verified with functional, security and performance testing.",
+  role: "Developer (ITS Computer Science)",
+  tags: [ "Next.js 14", "TypeScript", "Chakra UI", "OWASP" ],
+  stack: [ "Next.js 14", "TypeScript", "Chakra UI", "DOMPurify" ],
+  built: [
+    "A responsive reservation interface in Next.js 14, TypeScript and Chakra UI.",
+    "Layered front-end security: a Content-Security-Policy, input sanitising with DOMPurify, and rate limiting.",
+    "Security controls mapped to the OWASP Top 10 2021.",
+    "Functional, security and performance tests, with an APDEX score of 0.9 or higher."
+  ],
+  repo_url: nil,
+  live_url: nil
+
+upsert Project, { slug: "alivia-residence" },
+  title: "Alivia Residence Website",
+  kind: :web,
+  year: 2026,
+  featured: true,
+  position: 2,
+  summary: "Production real estate site with listings, a mortgage calculator and full SEO, running on Cloudflare Workers.",
+  description: "The public website for Alivia Residence, a housing development in Semarang. I built it during my internship and took it from design to a live domain: listings, unit specifications, a mortgage calculator, galleries and WhatsApp inquiries, with SEO set up properly from the start.",
+  role: "Internship. Design, front end, deployment, domain setup and maintenance.",
+  tags: [ "React", "Vite", "Tailwind CSS", "Cloudflare Workers" ],
+  stack: [ "React", "Vite", "Tailwind CSS", "Framer Motion", "React Router", "React Helmet Async", "Cloudflare Workers", "Google Search Console" ],
+  built: [
+    "Property listings, unit specs, a mortgage calculator, image galleries and WhatsApp inquiry links.",
+    "SEO: React Router, React Helmet Async, per-page metadata, canonical URLs, sitemap, robots.txt and Open Graph tags.",
+    "Deployment on Cloudflare Workers with a custom domain, connected to Google Search Console.",
+    "Asset optimisation and ongoing maintenance."
+  ],
+  repo_url: nil,
+  live_url: "https://aliviaresidence.com"
+
+upsert Project, { slug: "sap-abap-self-study" },
+  title: "SAP ABAP Self-Study Portfolio",
+  kind: :sap,
+  year: nil, # TODO: add year
+  featured: true,
+  position: 3,
+  summary: "Hands-on ABAP exercises in Eclipse ADT on the SAP BTP ABAP Environment, from ALV to RFC/BAPI.",
+  description: "A set of exercises I worked through on my own to cover the core of classic and modern ABAP development, written in Eclipse ADT against the SAP BTP ABAP Environment.",
+  role: "Self-study",
+  tags: [ "ABAP", "SAP BTP", "Eclipse ADT" ],
+  stack: [ "SAP ABAP", "SAP BTP (ABAP Environment)", "Eclipse ADT" ],
+  built: [
+    "ALV reports",
+    "Dialog programming",
+    "Smart Forms",
+    "BDC (batch data communication)",
+    "RFC and BAPI calls",
+    "Data Dictionary objects"
+  ],
+  repo_url: nil,
+  live_url: nil
+
+upsert Project, { slug: "road-damage-detection-app" },
+  title: "Android Road Damage Detection App",
+  kind: :mobile,
+  year: nil, # TODO: add year
+  featured: false,
+  position: 4,
+  summary: "An Android app that uses the Roboflow and Gemini APIs to analyse road damage.",
+  description: "An Android app for spotting and analysing road damage. It combines the Roboflow API and the Gemini API to give a more detailed read on the damage than detection alone.",
+  role: "Developer (ITS Computer Science)",
+  tags: [ "Android", "Roboflow", "Gemini API" ],
+  stack: [ "Android", "Roboflow API", "Gemini API" ],
+  built: [
+    "Integration with the Roboflow API and the Gemini API for in-depth road damage analysis."
+  ],
+  repo_url: nil,
+  live_url: nil
+
+upsert Project, { slug: "traffic-accident-severity" },
+  title: "Traffic Accident Severity Prediction",
+  kind: :ml,
+  year: nil, # TODO: add year
+  featured: false,
+  position: 5,
+  summary: "Classification models that predict accident severity from 78,000+ road safety records.",
+  description: "A machine learning classification project on the Kaggle \"Road Safety Analysis\" dataset, predicting how severe a traffic accident is likely to be.",
+  role: "Developer (ITS Computer Science)",
+  tags: [ "Classification", "Kaggle" ],
+  stack: [ "Machine learning classification" ],
+  built: [
+    "Classification models for accident severity.",
+    "Trained and evaluated on the Kaggle \"Road Safety Analysis\" dataset (78,000+ records)."
+  ],
+  repo_url: nil,
+  live_url: nil
+
+upsert Project, { slug: "palm-oil-ripeness-detection" },
+  title: "Palm Oil Ripeness Detection",
+  kind: :ml,
+  year: nil, # TODO: add year
+  featured: true,
+  position: 6,
+  summary: "YOLOv12s object detection for four ripeness classes, tuned with Ray Tune. mAP50 0.76 on the test set.",
+  description: "An object detection model that classifies palm oil fruit bunches into four ripeness classes. Hyperparameters were tuned with Ray Tune.",
+  role: "Developer (ITS Computer Science)",
+  tags: [ "YOLOv12s", "Ray Tune", "Object detection" ],
+  stack: [ "YOLOv12s", "Ray Tune" ],
+  built: [
+    "A YOLOv12s detection model with 4 ripeness classes.",
+    "Hyperparameter tuning with Ray Tune.",
+    "mAP50 of 0.76 on the test set."
+  ],
+  repo_url: nil,
+  live_url: nil
+
+upsert Project, { slug: "ar-waste-sorting-game" },
+  title: "AR Waste Sorting Game",
+  kind: :ar,
+  year: nil, # TODO: add year
+  featured: false,
+  position: 7,
+  summary: "A web AR \"paper toss\" game that teaches waste sorting, built with A-Frame, MindAR and CANNON.js.",
+  description: "A browser-based augmented reality game: you toss items into the right bin, and the score depends on whether the waste type matches. Built for waste-sorting education.",
+  role: "Developer (ITS Computer Science)",
+  tags: [ "A-Frame", "MindAR", "CANNON.js" ],
+  stack: [ "A-Frame", "MindAR (image tracking)", "CANNON.js (physics)" ],
+  built: [
+    "Image tracking with MindAR to anchor the game in the real world.",
+    "Throwing physics with CANNON.js.",
+    "Scoring based on detecting the waste type."
+  ],
+  repo_url: nil,
+  live_url: nil
+
+# ---------------------------------------------------------------------------
+# Skills (plain grouped lists, no levels)
+# ---------------------------------------------------------------------------
+[
+  [ "SAP", [ "SAP ABAP", "SAP BTP (ABAP Environment)", "Eclipse ADT", "ALV Reports", "Dialog Programming", "Smart Forms", "BDC", "RFC/BAPI", "Data Dictionary", "Open SQL" ] ],
+  [ "Web", [ "React", "Next.js", "TypeScript", "Vite", "Tailwind CSS", "Chakra UI", "Framer Motion", "Cloudflare Workers", "SEO" ] ],
+  [ "Data & AI", [ "SQL", "Machine learning classification", "YOLO object detection", "Roboflow", "Ray Tune" ] ],
+  [ "Security & Process", [ "SDLC governance", "SSDLC", "OWASP Top 10", "Requirements analysis" ] ],
+  [ "Design & Media", [ "Figma (UI/UX prototyping, design systems, user flow mapping)", "Photography", "Video editing" ] ],
+  [ "Working style", [ "Leadership", "Teamwork", "Team management", "Problem solving", "Public speaking" ] ]
+].each_with_index do |(name, items), index|
+  upsert SkillGroup, { name: name }, items: items, position: index + 1
+end
+
+# ---------------------------------------------------------------------------
+# Education
+# ---------------------------------------------------------------------------
+upsert Education, { school: "Institut Teknologi Sepuluh Nopember", degree: "Bachelor of Computer Science" },
+  location: "Surabaya",
+  starts_on: Date.new(2022, 7, 1),
+  ends_on: Date.new(2026, 10, 1),
+  note: "GPA 3.36 / 4.00",
+  highlights: [],
+  position: 1
+
+upsert Education, { school: "SMA Kolese Loyola", degree: "Senior High School, Science" },
+  location: "Semarang",
+  starts_on: Date.new(2019, 7, 1),
+  ends_on: Date.new(2022, 5, 1),
+  note: nil,
+  highlights: [],
+  position: 2
+
+upsert Education, { school: "Short courses", degree: "Completed in 2026" },
+  location: nil,
+  starts_on: nil,
+  ends_on: nil,
+  note: nil,
+  highlights: [ "Advanced SQL", "Intro to AI Ethics", "HTML Essentials", "Introduction to Cybersecurity", "Introduction to IoT", "Managing a Business Venture" ],
+  position: 3
+
+# ---------------------------------------------------------------------------
+# Organisations
+# ---------------------------------------------------------------------------
+upsert Organization, { name: "HMTC ITS", role: "Deputy Head of Documentation Bureau" },
+  location: "Surabaya",
+  period_label: "Aug 2024 – Jan 2026",
+  description: "Himpunan Mahasiswa Teknik Computer-Informatika, the Informatics student association at ITS.",
+  bullets: [ "Documented every association event, in photo and video, across two terms." ],
+  position: 1
+
+upsert Organization, { name: "Indonesia IT Security Conference (IDSECCONF)", role: "Head of Documentation Bureau" },
+  location: "Surabaya",
+  period_label: "Oct 2024",
+  description: "Annual information technology security conference running since 2008 for students, the general public and IT security practitioners.",
+  bullets: [],
+  position: 2
+
+upsert Organization, { name: "Basic Media Schooling 2024", role: "Design Speaker" },
+  location: "Surabaya",
+  period_label: "Sep 2024",
+  description: "Enrichment seminar organised by HMTC ITS covering design, photography, videography and coding for Computer Science students.",
+  bullets: [ "Main speaker for the design session." ],
+  position: 3
+
+puts "Seeded: #{Experience.count} experiences, #{Project.count} projects, #{SkillGroup.count} skill groups, " \
+     "#{Education.count} education entries, #{Organization.count} organisations."
