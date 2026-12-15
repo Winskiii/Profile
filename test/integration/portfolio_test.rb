@@ -32,10 +32,13 @@ class PortfolioTest < ActionDispatch::IntegrationTest
     @education = Education.create!(
       school: "Institut Teknologi Sepuluh Nopember",
       degree: "Bachelor of Computer Science",
+      slug: "its-surabaya",
       location: "Surabaya",
       starts_on: Date.new(2022, 7, 1),
       ends_on: Date.new(2026, 10, 1),
       note: "GPA 3.36 / 4.00",
+      description: "Computer Science at ITS Surabaya.",
+      highlights: [ "HMTC ITS Documentation Bureau" ],
       position: 1
     )
     @organization = Organization.create!(
@@ -56,7 +59,9 @@ class PortfolioTest < ActionDispatch::IntegrationTest
     assert_select "#experience", /Duniatex Group/
     assert_select "#work", /Alivia Residence Website/
     assert_select "#skills", /SAP ABAP/
+    assert_select "#skills .vreel__icon", minimum: 20
     assert_select "#education", /Institut Teknologi Sepuluh Nopember/
+    assert_select "#education .edu-row__logo img"
     assert_select "#organisations", /HMTC ITS/
     assert_select "#off-the-clock"
     assert_select "#contact"
@@ -115,6 +120,50 @@ class PortfolioTest < ActionDispatch::IntegrationTest
     assert_response :not_found
   end
 
+  test "GET /educations/:slug renders carousel when photos exist, hides it when empty, and 404s unknown slug" do
+    get education_path(@education)
+    assert_response :success
+    assert_select "h1", "Institut Teknologi Sepuluh Nopember"
+    assert_select ".edu-head__logo img"
+    assert_select ".carousel__media img", minimum: 7
+    assert_no_match(/Placeholder reel/i, response.body)
+
+    sma = Education.create!(
+      school: "SMA Kolese Loyola",
+      degree: "Senior High School, Science",
+      slug: "sma-kolese-loyola",
+      position: 2
+    )
+    get education_path(sma)
+    assert_response :success
+    assert_select ".edu-head__logo img"
+    assert_select ".carousel", count: 0
+    assert_no_match(/Placeholder reel/i, response.body)
+
+    get education_path(slug: "unknown-school")
+    assert_response :not_found
+  end
+
+  test "GET /educations/short-courses renders all 8 certificates and credential links" do
+    short_courses = Education.create!(
+      school: "Short courses",
+      degree: "Completed in 2026",
+      slug: "short-courses",
+      note: "8 verified credentials",
+      highlights: [
+        { "title" => "Introduction to Graphic Design; Basics of UI/UX", "issuer" => "Simplilearn SkillUP", "url" => "https://simpli-web.app.link/e/ybVQMY6BK8b", "image" => "certs1.png" },
+        { "title" => "JavaScript Essentials 1", "issuer" => "Cisco Networking Academy & JS Institute", "url" => "https://www.credly.com/badges/d32d7066-2319-45a9-9557-0f010849c88c/public_url", "image" => "certs2.png" }
+      ],
+      position: 3
+    )
+
+    get education_path(short_courses)
+    assert_response :success
+    assert_select ".carousel__media img", minimum: 8
+    assert_select "a[href=?]", "https://simpli-web.app.link/e/ybVQMY6BK8b"
+    assert_select "a[href=?]", "https://www.credly.com/badges/d32d7066-2319-45a9-9557-0f010849c88c/public_url"
+  end
+
   test "GET /resume sends resume.pdf as a PDF attachment" do
     get resume_path
     assert_response :success
@@ -128,6 +177,7 @@ class PortfolioTest < ActionDispatch::IntegrationTest
     assert_equal "application/xml", response.media_type
     assert_includes response.body, "<loc>http://www.example.com/</loc>"
     assert_includes response.body, "<loc>http://www.example.com/projects/alivia-residence</loc>"
+    assert_includes response.body, "<loc>http://www.example.com/educations/its-surabaya</loc>"
   end
 
   test "custom 404 and 500 error routes render in the site design" do

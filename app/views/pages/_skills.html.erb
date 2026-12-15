@@ -1,6 +1,37 @@
 <section id="skills" class="section" aria-labelledby="skills-heading" data-controller="reveal">
   <div class="wrap grid-12">
-    <%= render "shared/section_label", number: "04", title: "Skills" %>
+    <div class="section__label">
+      <p class="label">
+        <span class="label__num">04</span><span class="label__slash" aria-hidden="true">/</span>Skills
+      </p>
+
+      <% logos = skill_logos %>
+      <% if logos.any? %>
+        <div class="vreel mt-8"
+             aria-label="Technologies and software logos"
+             data-controller="carousel"
+             data-action="mouseenter->carousel#slowDown mouseleave->carousel#speedUp focusin->carousel#slowDown focusout->carousel#speedUp">
+          <div class="vreel__track" data-carousel-target="track">
+            <% 2.times do |copy_idx| %>
+              <ul class="vreel__group" <%= 'aria-hidden="true"'.html_safe if copy_idx == 1 %>>
+                <% logos.each do |logo| %>
+                  <li class="vreel__item">
+                    <%= image_tag logo[:asset_path],
+                          alt: copy_idx.zero? ? logo[:label] : "",
+                          width: 20,
+                          height: 20,
+                          loading: "lazy",
+                          decoding: "async",
+                          class: "vreel__icon" %>
+                    <span class="vreel__label mono"><%= logo[:label] %></span>
+                  </li>
+                <% end %>
+              </ul>
+            <% end %>
+          </div>
+        </div>
+      <% end %>
+    </div>
 
     <div class="section__body">
       <h2 id="skills-heading" class="sr-only">Skills</h2>

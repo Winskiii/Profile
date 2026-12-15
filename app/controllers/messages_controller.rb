@@ -66,7 +66,9 @@ class MessagesController < ApplicationController
     def deliver_notification_if_configured(message)
       return unless smtp_configured?
 
-      MessageMailer.notification(message).deliver_later
+      MessageMailer.notification(message).deliver_now
+    rescue StandardError => e
+      Rails.logger.error("[Contact] Email notification failed: #{e.class}: #{e.message}")
     end
 
     def smtp_configured?

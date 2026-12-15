@@ -219,27 +219,87 @@ end
 # Education
 # ---------------------------------------------------------------------------
 upsert Education, { school: "Institut Teknologi Sepuluh Nopember", degree: "Bachelor of Computer Science" },
+  slug: "its-surabaya",
   location: "Surabaya",
   starts_on: Date.new(2022, 7, 1),
   ends_on: Date.new(2026, 10, 1),
   note: "GPA 3.36 / 4.00",
-  highlights: [],
+  description: "Studied Computer Science at Institut Teknologi Sepuluh Nopember (ITS) in Surabaya. Built full-stack web, mobile, machine learning and web AR projects, learned SAP ABAP on my own time, and served in the documentation bureau at HMTC ITS.",
+  highlights: [
+    "Sports Facility Reservation Website (Next.js 14, OWASP Top 10 2021, APDEX >= 0.9)",
+    "Self-taught SAP ABAP on Eclipse ADT & SAP BTP ABAP Environment",
+    "Palm Oil Ripeness Detection (YOLOv12s + Ray Tune, mAP50 0.76)",
+    "Deputy Head of Documentation Bureau at HMTC ITS across two terms"
+  ],
   position: 1
 
 upsert Education, { school: "SMA Kolese Loyola", degree: "Senior High School, Science" },
+  slug: "sma-kolese-loyola",
   location: "Semarang",
   starts_on: Date.new(2019, 7, 1),
   ends_on: Date.new(2022, 5, 1),
   note: nil,
+  description: "I completed my high school education in the Natural Sciences track at SMA Kolese Loyola, a renowned Jesuit institution in Semarang founded in 1949. Recognized for its academic excellence—ranking #1 in Semarang, #3 in Central Java, and #28 nationwide in the 2022 LTMPT Top 1,000 schools based on UTBK scores (611.291)—Loyola built my analytical foundation in math and science while instilling the Ignatian ethos of being \"Men and Women for Others.\"",
   highlights: [],
   position: 2
 
 upsert Education, { school: "Short courses", degree: "Completed in 2026" },
+  slug: "short-courses",
   location: nil,
   starts_on: nil,
   ends_on: nil,
-  note: nil,
-  highlights: [ "Advanced SQL", "Intro to AI Ethics", "HTML Essentials", "Introduction to Cybersecurity", "Introduction to IoT", "Managing a Business Venture" ],
+  note: "8 verified credentials",
+  description: "Eight short courses and verified credentials completed in 2026 across UI/UX design, JavaScript, HTML, SQL, AI ethics, cybersecurity, IoT and business.",
+  highlights: [
+    {
+      "title" => "Introduction to Graphic Design; Basics of UI/UX",
+      "issuer" => "Simplilearn SkillUP",
+      "url" => "https://simpli-web.app.link/e/ybVQMY6BK8b",
+      "image" => "certs1.png"
+    },
+    {
+      "title" => "JavaScript Essentials 1",
+      "issuer" => "Cisco Networking Academy & JS Institute",
+      "url" => "https://www.credly.com/badges/d32d7066-2319-45a9-9557-0f010849c88c/public_url",
+      "image" => "certs2.png"
+    },
+    {
+      "title" => "Introduction to IoT",
+      "issuer" => "Simplilearn SkillUP",
+      "url" => "https://simpli-web.app.link/e/XxX0oGq3I8b",
+      "image" => "certs3.png"
+    },
+    {
+      "title" => "Managing a Business Venture",
+      "issuer" => "Cisco Networking Academy",
+      "url" => "https://www.credly.com/badges/5a176164-662e-4252-aeee-e7c95c4a2b3e/public_url",
+      "image" => "certs4.png"
+    },
+    {
+      "title" => "Introduction to Cybersecurity",
+      "issuer" => "Cisco Networking Academy",
+      "url" => "https://www.credly.com/badges/f86ff0b9-f0d3-4d60-a3f7-8ad239d65f0f/public_url",
+      "image" => "certs5.png"
+    },
+    {
+      "title" => "HTML Essentials",
+      "issuer" => "Cisco Networking Academy & JS Institute",
+      "url" => "https://www.credly.com/badges/3ad4246a-5a7b-4a92-8efd-dad4b39cd144/public_url",
+      "image" => "certs6.png"
+    },
+    {
+      "title" => "Advanced SQL",
+      "issuer" => "Kaggle Learn",
+      "url" => "https://www.kaggle.com/learn/certification/winstonjuliands/advanced-sql",
+      "image" => "certs7.png"
+    },
+    {
+      "title" => "Intro to AI Ethics",
+      "issuer" => "Kaggle Learn",
+      "url" => "https://www.kaggle.com/learn/certification/winstonjuliands/intro-to-ai-ethics",
+      "image" => "certs8.png"
+    }
+  ],
   position: 3
 
 # ---------------------------------------------------------------------------

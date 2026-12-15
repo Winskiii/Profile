@@ -2,6 +2,7 @@ Rails.application.routes.draw do
   root "pages#home"
 
   resources :projects, only: :show, param: :slug
+  resources :educations, only: :show, param: :slug
   resources :messages, only: :create
 
   get "/resume", to: "resumes#show", as: :resume

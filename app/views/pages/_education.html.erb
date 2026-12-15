@@ -5,37 +5,48 @@
     <div class="section__body">
       <h2 id="education-heading" class="sr-only">Education</h2>
 
-      <div>
-        <% @educations.each do |edu| %>
-          <article class="row">
-            <div class="row__meta">
-              <p class="mono row__date">
-                <%= format_date_range(edu.starts_on, edu.ends_on).presence || edu.degree %>
-              </p>
-              <% if edu.location.present? %>
-                <p class="label"><%= edu.location %></p>
-              <% end %>
-            </div>
+      <ol class="index">
+        <% @educations.each_with_index do |edu, idx| %>
+          <% logo_path = education_logo_path(edu) %>
+          <li>
+            <%= link_to education_path(edu), class: "edu-row #{'edu-row--has-logo' if logo_path}" do %>
+              <span class="mono edu-row__num"><%= format("%02d", idx + 1) %></span>
 
-            <div>
-              <h3 class="row__title"><%= edu.school %></h3>
-              <% if edu.starts_on.present? %>
-                <p class="mt-2 muted">
-                  <%= edu.degree %><% if edu.note.present? %> &mdash; <span class="text-ink"><%= edu.note %></span><% end %>
+              <div class="edu-row__meta">
+                <p class="mono row__date">
+                  <%= format_date_range(edu.starts_on, edu.ends_on).presence || edu.degree %>
                 </p>
-              <% end %>
+                <% if edu.location.present? %>
+                  <p class="label"><%= edu.location %></p>
+                <% end %>
+              </div>
 
-              <% if edu.highlights.present? %>
-                <ul class="skills__items mt-3 measure">
-                  <% edu.highlights.each do |course| %>
-                    <li><%= course %></li>
+              <div class="edu-row__main">
+                <div class="edu-row__text">
+                  <h3 class="index__title"><%= edu.school %></h3>
+                  <% if edu.starts_on.present? %>
+                    <p class="mt-2 muted">
+                      <%= edu.degree %><% if edu.note.present? %> &mdash; <span class="text-ink"><%= edu.note %></span><% end %>
+                    </p>
+                  <% elsif edu.highlights.present? %>
+                    <p class="mt-2 muted text-small">
+                      <%= edu.highlights.map { |h| h.is_a?(Hash) ? h["title"] : h }.join(" / ") %>
+                    </p>
                   <% end %>
-                </ul>
-              <% end %>
-            </div>
-          </article>
+                </div>
+
+                <% if logo_path %>
+                  <div class="edu-row__logo" aria-hidden="true">
+                    <%= image_tag logo_path, alt: "", loading: "lazy", decoding: "async" %>
+                  </div>
+                <% end %>
+              </div>
+
+              <span class="edu-row__arrow" aria-hidden="true"><%= arrow_mark %></span>
+            <% end %>
+          </li>
         <% end %>
-      </div>
+      </ol>
     </div>
   </div>
 </section>

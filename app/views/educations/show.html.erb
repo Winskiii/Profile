@@ -1,0 +1,190 @@
+<% content_for :title, @education.school %>
+<% content_for :description, @education.description.presence || "#{@education.degree} at #{@education.school}" %>
+
+<article>
+  <header class="project-head">
+    <div class="wrap grid-12">
+      <div class="col-span-12">
+        <%= link_to root_path(anchor: "education"), class: "link mono inline-flex items-baseline gap-2" do %>
+          <%= back_mark %>
+          <span>Education</span>
+        <% end %>
+
+        <div class="mt-8 flex flex-wrap items-baseline justify-between gap-4 border-t border-ink pt-4">
+          <p class="label">
+            <span class="label__num"><%= format("%02d", @education.position) %></span><span class="label__slash" aria-hidden="true">/</span>Education<% if @education.location.present? %> &middot; <%= @education.location %><% end %>
+          </p>
+          <p class="mono muted">
+            <%= format_date_range(@education.starts_on, @education.ends_on).presence || @education.degree %>
+          </p>
+        </div>
+
+        <div class="edu-head__row mt-6">
+          <div class="edu-head__content">
+            <h1 class="edu-head__title"><%= @education.school %></h1>
+            <% if @education.starts_on.present? %>
+              <p class="lede mt-5 measure muted">
+                <%= @education.degree %><% if @education.note.present? %> &mdash; <span class="text-ink"><%= @education.note %></span><% end %>
+              </p>
+            <% end %>
+          </div>
+
+          <% if (color_logo = education_color_logo_path(@education)) %>
+            <div class="edu-head__logo">
+              <%= image_tag color_logo, alt: "#{@education.school} emblem", decoding: "async" %>
+            </div>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <% if @photos.any? %>
+    <section class="pb-12" aria-label="Photo gallery" data-controller="carousel">
+      <div class="wrap flex flex-wrap items-baseline justify-between gap-4 mb-5">
+        <p class="label">
+          Gallery &middot; <%= pluralize(@photos.size, "photo") %>
+        </p>
+        <button type="button"
+                class="link mono"
+                data-carousel-target="toggle"
+                data-action="click->carousel#toggle"
+                aria-pressed="false">
+          Pause reel
+        </button>
+      </div>
+
+      <div class="carousel"
+           data-action="mouseenter->carousel#slowDown mouseleave->carousel#speedUp focusin->carousel#slowDown focusout->carousel#speedUp">
+        <% repeat_count = [ (6.0 / @photos.size).ceil, 1 ].max %>
+        <% half_track = Array.new(repeat_count) { @photos }.flatten %>
+        <div class="carousel__track" data-carousel-target="track">
+          <% 2.times do |copy_idx| %>
+            <div class="carousel__group" <%= 'aria-hidden="true"'.html_safe if copy_idx == 1 %>>
+              <% half_track.each do |photo| %>
+                <figure class="carousel__card">
+                  <% if photo[:url].present? %>
+                    <%= link_to photo[:url], class: "carousel__link", target: "_blank", rel: "noopener noreferrer", tabindex: (copy_idx == 1 ? -1 : nil) do %>
+                      <div class="carousel__media">
+                        <%= image_tag photo[:asset_path],
+                              alt: copy_idx.zero? ? (photo[:title] || "#{@education.school} — photo #{photo[:number]}") : "",
+                              loading: copy_idx.zero? ? "eager" : "lazy",
+                              decoding: "async" %>
+                      </div>
+                      <% if photo[:title].present? %>
+                        <figcaption class="carousel__caption mono"><%= photo[:title] %></figcaption>
+                      <% end %>
+                    <% end %>
+                  <% else %>
+                    <div class="carousel__media">
+                      <%= image_tag photo[:asset_path],
+                            alt: copy_idx.zero? ? (photo[:title] || "#{@education.school} — photo #{photo[:number]}") : "",
+                            loading: copy_idx.zero? ? "eager" : "lazy",
+                            decoding: "async" %>
+                    </div>
+                    <% if photo[:title].present? %>
+                      <figcaption class="carousel__caption mono"><%= photo[:title] %></figcaption>
+                    <% end %>
+                  <% end %>
+                </figure>
+              <% end %>
+            </div>
+          <% end %>
+        </div>
+      </div>
+    </section>
+  <% end %>
+
+  <section class="section" aria-label="Education details">
+    <div class="wrap grid-12">
+      <aside class="section__label">
+        <dl class="spec">
+          <div>
+            <dt class="label">Period</dt>
+            <dd class="mono">
+              <%= format_date_range(@education.starts_on, @education.ends_on).presence || @education.degree %>
+            </dd>
+          </div>
+
+          <% if @education.location.present? %>
+            <div>
+              <dt class="label">Location</dt>
+              <dd><%= @education.location %></dd>
+            </div>
+          <% end %>
+
+          <% if @education.starts_on.present? %>
+            <div>
+              <dt class="label">Programme</dt>
+              <dd><%= @education.degree %></dd>
+            </div>
+          <% end %>
+
+          <% if @education.note.present? %>
+            <div>
+              <dt class="label">Result</dt>
+              <dd class="mono"><%= @education.note %></dd>
+            </div>
+          <% end %>
+        </dl>
+      </aside>
+
+      <div class="section__body section__body--narrow">
+        <% if @education.description.present? %>
+          <h2 class="label">Overview</h2>
+          <p class="mt-4 measure"><%= @education.description %></p>
+        <% end %>
+
+        <% if @education.highlights.present? %>
+          <h2 class="label <%= "mt-12" if @education.description.present? %>">
+            <%= @education.slug == "short-courses" ? "Courses completed" : "Highlights" %>
+          </h2>
+          <ul class="dash-list mt-4 measure">
+            <% @education.highlights.each do |item| %>
+              <% if item.is_a?(Hash) %>
+                <li>
+                  <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                    <span>
+                      <strong><%= item["title"] %></strong><% if item["issuer"].present? %> <span class="muted">&mdash; <%= item["issuer"] %></span><% end %>
+                    </span>
+                    <% if item["url"].present? %>
+                      <%= link_to item["url"], class: "link mono inline-flex items-baseline gap-1", target: "_blank", rel: "noopener noreferrer" do %>
+                        <span>Verify credential</span>
+                        <%= external_mark %>
+                      <% end %>
+                    <% end %>
+                  </div>
+                </li>
+              <% else %>
+                <li><%= item %></li>
+              <% end %>
+            <% end %>
+          </ul>
+        <% end %>
+      </div>
+    </div>
+  </section>
+
+  <% if @previous_education || @next_education %>
+    <nav class="section" aria-label="Other education entries">
+      <div class="wrap grid-12 gap-y-8">
+        <div class="col-span-12 sm:col-span-6">
+          <% if @previous_education %>
+            <p class="label">Previous</p>
+            <%= link_to education_path(@previous_education), class: "h3 link mt-2 inline-block" do %>
+              <%= @previous_education.school %>
+            <% end %>
+          <% end %>
+        </div>
+        <div class="col-span-12 sm:col-span-6 sm:text-right">
+          <% if @next_education %>
+            <p class="label">Next</p>
+            <%= link_to education_path(@next_education), class: "h3 link mt-2 inline-block" do %>
+              <%= @next_education.school %>
+            <% end %>
+          <% end %>
+        </div>
+      </div>
+    </nav>
+  <% end %>
+</article>

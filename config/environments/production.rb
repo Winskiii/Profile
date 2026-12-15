@@ -60,14 +60,18 @@ Rails.application.configure do
   # Configure outgoing SMTP only when credentials or ENV are provided.
   smtp_address = Rails.application.credentials.dig(:smtp, :address) || ENV["SMTP_ADDRESS"]
   if smtp_address.present?
+    config.action_mailer.raise_delivery_errors = true
     config.action_mailer.delivery_method = :smtp
     config.action_mailer.smtp_settings = {
       address: smtp_address,
       port: (Rails.application.credentials.dig(:smtp, :port) || ENV.fetch("SMTP_PORT", 587)).to_i,
+      domain: ENV.fetch("SMTP_DOMAIN", "gmail.com"),
       user_name: Rails.application.credentials.dig(:smtp, :user_name) || ENV["SMTP_USER_NAME"],
       password: Rails.application.credentials.dig(:smtp, :password) || ENV["SMTP_PASSWORD"],
       authentication: :plain,
-      enable_starttls_auto: true
+      enable_starttls_auto: true,
+      open_timeout: 5,
+      read_timeout: 5
     }
   end
 

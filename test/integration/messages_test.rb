@@ -84,4 +84,18 @@ class MessagesTest < ActionDispatch::IntegrationTest
     assert_response :too_many_requests
     assert_includes response.body, "Rate limit reached"
   end
+
+  test "MessageMailer builds notification email with correct to, from, and reply_to" do
+    message = Message.create!(
+      name: "Hiring Manager",
+      email: "hiring@sap-partner.example",
+      body: "Interested in discussing an SAP ABAP consultant position."
+    )
+    email = MessageMailer.notification(message)
+
+    assert_equal [ Site.email ], email.to
+    assert_equal [ Site.email ], email.from
+    assert_equal [ "hiring@sap-partner.example" ], email.reply_to
+    assert_includes email.subject, "Hiring Manager"
+  end
 end

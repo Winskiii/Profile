@@ -1,5 +1,34 @@
 module AssetPresenceHelper
   FRAME_EXTENSIONS = %w[.jpg .jpeg .png .webp].freeze
+  LOGO_EXTENSIONS  = %w[.svg .png .jpg .jpeg .webp].freeze
+  LOGO_LABELS = {
+    "anaconda" => "Anaconda",
+    "burpsuite" => "BurpSuite",
+    "chakraui" => "Chakra UI",
+    "cloudflareworkers" => "Cloudflare",
+    "docker" => "Docker",
+    "eclipseide" => "Eclipse",
+    "figma" => "Figma",
+    "framer" => "Framer",
+    "laravel" => "Laravel",
+    "mongodb" => "MongoDB",
+    "mysql" => "MySQL",
+    "nextdotjs" => "Next.js",
+    "owasp" => "OWASP",
+    "postgresql" => "PostgreSQL",
+    "postman" => "Postman",
+    "python" => "Python",
+    "react" => "React",
+    "ruby" => "Ruby",
+    "rubyonrails" => "Rails",
+    "rust" => "Rust",
+    "sap" => "SAP",
+    "tailwindcss" => "Tailwind",
+    "typescript" => "TypeScript",
+    "unity" => "Unity",
+    "vite" => "Vite",
+    "xampp" => "XAMPP"
+  }.freeze
 
   mattr_accessor :images_root, default: Rails.root.join("app/assets/images")
 
@@ -49,6 +78,61 @@ module AssetPresenceHelper
     end
 
     match ? "projects/#{match}" : nil
+  end
+
+  def education_photos(education)
+    dir = Pathname.new(AssetPresenceHelper.images_root).join("educations", education.slug)
+    return [] unless Dir.exist?(dir)
+
+    meta_by_image = {}
+    Array(education.highlights).each do |item|
+      if item.is_a?(Hash) && item["image"].present?
+        meta_by_image[item["image"].downcase] = item
+      end
+    end
+
+    files = Dir.children(dir)
+      .select { |name| FRAME_EXTENSIONS.include?(File.extname(name).downcase) && File.file?(dir.join(name)) }
+      .sort_by { |name| [ name.scan(/\d+/).first.to_i, name.downcase ] }
+
+    files.each_with_index.map do |filename, index|
+      meta = meta_by_image[filename.downcase] || {}
+      {
+        filename: filename,
+        asset_path: "educations/#{education.slug}/#{filename}",
+        number: format("%02d", index + 1),
+        title: meta["title"].presence,
+        issuer: meta["issuer"].presence,
+        url: meta["url"].presence
+      }
+    end
+  end
+
+  def skill_logos
+    dir = Pathname.new(AssetPresenceHelper.images_root).join("logos")
+    return [] unless Dir.exist?(dir)
+
+    Dir.children(dir)
+      .select { |name| LOGO_EXTENSIONS.include?(File.extname(name).downcase) && File.file?(dir.join(name)) }
+      .sort
+      .map do |filename|
+        key = File.basename(filename, ".*").downcase
+        {
+          filename: filename,
+          asset_path: "logos/#{filename}",
+          label: LOGO_LABELS[key] || File.basename(filename, ".*").tr("_-", " ").titleize
+        }
+      end
+  end
+
+  def education_logo_path(education)
+    path = "educations/logos/#{education.slug}.png"
+    asset_image_exists?(path) ? path : nil
+  end
+
+  def education_color_logo_path(education)
+    path = "educations/logos/#{education.slug}-color.png"
+    asset_image_exists?(path) ? path : nil
   end
 
   def resume_available?

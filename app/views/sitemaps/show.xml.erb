@@ -13,4 +13,12 @@
     <priority>0.8</priority>
   </url>
 <% end %>
+<% @educations.each do |education| %>
+  <url>
+    <loc><%= @base_url %><%= education_path(education) %></loc>
+    <lastmod><%= education.updated_at.utc.iso8601 %></lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+<% end %>
 </urlset>

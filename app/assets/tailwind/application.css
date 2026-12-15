@@ -670,6 +670,81 @@
     .skills__group { grid-template-columns: minmax(0, 3fr) minmax(0, 6fr); }
   }
 
+  /* --- Vertical automated logo reel under 04 / Skills ---------------------- */
+  .vreel {
+    position: relative;
+    height: 11rem;
+    overflow: hidden;
+    border-top: 1px solid var(--color-rule);
+    border-bottom: 1px solid var(--color-rule);
+  }
+  @media (min-width: 48rem) {
+    .vreel { height: 24rem; max-width: 14rem; }
+  }
+  .vreel::before,
+  .vreel::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 2.75rem;
+    z-index: 2;
+    pointer-events: none;
+  }
+  .vreel::before {
+    top: 0;
+    background: linear-gradient(to bottom, var(--color-paper), transparent);
+  }
+  .vreel::after {
+    bottom: 0;
+    background: linear-gradient(to top, var(--color-paper), transparent);
+  }
+
+  .vreel__track {
+    display: flex;
+    flex-direction: column;
+    animation: vreel-scroll 34s linear infinite;
+    will-change: transform;
+  }
+  .vreel__track.is-paused {
+    animation-play-state: paused;
+  }
+
+  .vreel__group {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.85rem 1rem;
+    padding-bottom: 0.85rem;
+  }
+  @media (min-width: 48rem) {
+    .vreel__group { grid-template-columns: minmax(0, 1fr); gap: 0.75rem; padding-bottom: 0.75rem; }
+  }
+
+  .vreel__item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.35rem 0;
+    opacity: 0.72;
+    transition: opacity 160ms var(--ease), color 160ms var(--ease);
+  }
+  .vreel__item:hover { opacity: 1; color: var(--color-accent); }
+
+  .vreel__icon {
+    width: 1.25rem;
+    height: 1.25rem;
+    flex: none;
+    object-fit: contain;
+  }
+  .vreel__label {
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
   /* --- Off the clock ------------------------------------------------------- */
   .frames {
     columns: 1;
@@ -804,6 +879,182 @@
   .shot img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
   .shot .todo-box { height: 100%; border: 0; }
 
+  /* --- Clickable Education index rows (matches Selected Work) -------------- */
+  .edu-row {
+    display: grid;
+    grid-template-columns: 2.75rem minmax(0, 1fr);
+    gap: 0.4rem var(--col-gap);
+    padding-block: 1.85rem;
+    border-bottom: 1px solid var(--color-rule);
+    transition: transform 220ms var(--ease);
+  }
+  .edu-row__num { padding-top: 0.35rem; color: var(--color-muted); transition: color 160ms var(--ease); }
+  .edu-row__meta { grid-column: 2; display: flex; flex-direction: column; gap: 0.25rem; }
+  .edu-row__main { grid-column: 2; margin-top: 0.35rem; position: relative; }
+  .edu-row__text { transition: opacity 220ms var(--ease); }
+  .edu-row__logo {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 220ms var(--ease);
+  }
+  .edu-row__logo img {
+    height: 100%;
+    max-height: 5.5rem;
+    width: auto;
+    object-fit: contain;
+  }
+  .edu-row__arrow { display: none; }
+
+  .edu-row:hover { transform: translateX(6px); }
+  .edu-row:hover .edu-row__num,
+  .edu-row:hover .edu-row__arrow { color: var(--color-accent); }
+  .edu-row:hover .index__title { background-size: 100% 1px; }
+
+  .edu-row--has-logo:hover .edu-row__text,
+  .edu-row--has-logo:focus-visible .edu-row__text { opacity: 0; }
+  .edu-row--has-logo:hover .edu-row__logo,
+  .edu-row--has-logo:focus-visible .edu-row__logo { opacity: 1; }
+
+  @media (min-width: 64rem) {
+    .edu-row {
+      grid-template-columns: 3.5rem minmax(0, 3fr) minmax(0, 5fr) 1.25rem;
+      align-items: baseline;
+    }
+    .edu-row__num { padding-top: 0; }
+    .edu-row__meta { grid-column: 2; }
+    .edu-row__main { grid-column: 3; margin-top: 0; }
+    .edu-row__arrow { display: block; grid-column: 4; color: var(--color-muted); transition: color 160ms var(--ease); }
+  }
+
+  /* --- Education detail header with right-aligned color emblem ------------- */
+  .edu-head__row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem 2.5rem;
+  }
+  .edu-head__content {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  .edu-head__title {
+    font-size: clamp(2.1rem, 1.15rem + 3vw, 4rem);
+    letter-spacing: -0.025em;
+    line-height: 1.02;
+    font-weight: 380;
+  }
+  .edu-head__logo {
+    flex: none;
+  }
+  .edu-head__logo img {
+    height: clamp(4.5rem, 7vw, 6.25rem);
+    width: auto;
+    object-fit: contain;
+  }
+  @media (min-width: 48rem) {
+    .edu-head__row { flex-wrap: nowrap; }
+  }
+
+  /* --- Education automated moving photo carousel --------------------------- */
+  .carousel {
+    position: relative;
+    overflow: hidden;
+    padding-block: 1rem 1.5rem;
+    border-top: 1px solid var(--color-rule);
+    border-bottom: 1px solid var(--color-rule);
+    background: var(--color-paper);
+  }
+  .carousel::before,
+  .carousel::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: clamp(2rem, 7vw, 6.5rem);
+    z-index: 2;
+    pointer-events: none;
+  }
+  .carousel::before {
+    left: 0;
+    background: linear-gradient(to right, var(--color-paper), transparent);
+  }
+  .carousel::after {
+    right: 0;
+    background: linear-gradient(to left, var(--color-paper), transparent);
+  }
+
+  .carousel__track {
+    display: flex;
+    width: max-content;
+    animation: carousel-scroll 38s linear infinite;
+    will-change: transform;
+  }
+  .carousel__track.is-paused {
+    animation-play-state: paused;
+  }
+
+  .carousel__group {
+    display: flex;
+    align-items: center;
+    gap: clamp(1rem, 2vw, 1.75rem);
+    padding-right: clamp(1rem, 2vw, 1.75rem);
+  }
+
+  .carousel__card {
+    flex: none;
+    width: auto;
+    transition: transform 240ms var(--ease);
+  }
+  .carousel__card--placeholder {
+    width: clamp(14rem, 22vw, 19rem);
+  }
+  .carousel__card:nth-child(odd) { transform: translateY(-6px); }
+  .carousel__card:nth-child(even) { transform: translateY(6px); }
+  .carousel__card:hover { transform: translateY(-2px) scale(1.015); }
+
+  .carousel__link { display: block; }
+  .carousel__link:hover .carousel__caption { color: var(--color-accent); }
+
+  .carousel__media {
+    height: clamp(13rem, 24vw, 20rem);
+    width: auto;
+    overflow: hidden;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--color-rule);
+    background: var(--color-paper-deep);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .carousel__media--placeholder {
+    width: 100%;
+  }
+  .carousel__media img {
+    height: 100%;
+    width: auto;
+    max-width: none;
+    display: block;
+  }
+  .carousel__media .todo-box {
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+  .carousel__caption {
+    margin-top: 0.55rem;
+    color: var(--color-muted);
+    font-size: 0.75rem;
+    max-width: 34ch;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
   /* --- Visually hidden ------------------------------------------------------ */
   .sr-only-focusable:not(:focus) {
     position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
@@ -824,6 +1075,16 @@
   transition: opacity 260ms var(--ease), transform 260ms var(--ease);
 }
 
+@keyframes carousel-scroll {
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(-50%, 0, 0); }
+}
+
+@keyframes vreel-scroll {
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(0, -50%, 0); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     transition-duration: 0.01ms !important;
@@ -831,5 +1092,11 @@
     scroll-behavior: auto !important;
   }
   .reveal-pending { opacity: 1; transform: none; }
-  .index__row:hover { transform: none; }
+  .index__row:hover, .edu-row:hover { transform: none; }
+  .carousel { overflow-x: auto; }
+  .carousel__track { animation: none; }
+  .carousel__group[aria-hidden="true"] { display: none; }
+  .vreel { overflow-y: auto; }
+  .vreel__track { animation: none; }
+  .vreel__group[aria-hidden="true"] { display: none; }
 }
