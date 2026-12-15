@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: winston-portfolio
+    runtime: docker
+    plan: free
+    healthCheckPath: /up
+    envVars:
+      - key: RAILS_MASTER_KEY
+        sync: false
+      - key: RAILS_LOG_LEVEL
+        value: info

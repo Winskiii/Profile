@@ -23,8 +23,8 @@ shared:
   # Off the Clock section intro.
   off_the_clock: "Photography, design and sport have been part of my life since I was a kid. At ITS I documented student events in photo and video for two terms. Outside work I run, swim, and edit video when a project needs it. A few frames below."
   # Used for canonical URLs, Open Graph and the sitemap.
-  # TODO: set to your real domain before deploying.
-  base_url: "https://winston-sitranata.example"
+  # Automatically uses Render's URL or a custom SITE_URL env var in production.
+  base_url: <%= ENV["SITE_URL"].presence || ENV["RENDER_EXTERNAL_URL"].presence || "https://winston-sitranata.example" %>
 
 development:
   base_url: "http://localhost:3000"

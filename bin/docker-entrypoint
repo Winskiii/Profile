@@ -1,8 +1,17 @@
 #!/bin/bash -e
 
-# If running the rails server then create or migrate existing database
+# Map platform-provided PORT (e.g. Render's 10000) to Thruster's HTTP_PORT
+# while keeping Puma on internal port 3000.
+if [ -n "${PORT:-}" ] && [ -z "${HTTP_PORT:-}" ]; then
+  export HTTP_PORT="$PORT"
+  export TARGET_PORT="3000"
+  export PORT="3000"
+fi
+
+# If running the rails server then create/migrate and idempotently seed the database
 if [ "${@: -2:1}" == "./bin/rails" ] && [ "${@: -1:1}" == "server" ]; then
   ./bin/rails db:prepare
+  ./bin/rails db:seed
 fi
 
 exec "${@}"
