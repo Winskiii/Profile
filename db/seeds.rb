@@ -305,7 +305,10 @@ upsert Education, { school: "Short courses", degree: "Completed in 2026" },
 # ---------------------------------------------------------------------------
 # Organisations
 # ---------------------------------------------------------------------------
+Organization.where.not(slug: %w[hmtc-its idsecconf]).destroy_all
+
 upsert Organization, { name: "HMTC ITS", role: "Deputy Head of Documentation Bureau" },
+  slug: "hmtc-its",
   location: "Surabaya",
   period_label: "Aug 2024 – Jan 2026",
   description: "Himpunan Mahasiswa Teknik Computer-Informatika, the Informatics student association at ITS.",
@@ -313,18 +316,12 @@ upsert Organization, { name: "HMTC ITS", role: "Deputy Head of Documentation Bur
   position: 1
 
 upsert Organization, { name: "Indonesia IT Security Conference (IDSECCONF)", role: "Head of Documentation Bureau" },
+  slug: "idsecconf",
   location: "Surabaya",
   period_label: "Oct 2024",
   description: "Annual information technology security conference running since 2008 for students, the general public and IT security practitioners.",
   bullets: [],
   position: 2
-
-upsert Organization, { name: "Basic Media Schooling 2024", role: "Design Speaker" },
-  location: "Surabaya",
-  period_label: "Sep 2024",
-  description: "Enrichment seminar organised by HMTC ITS covering design, photography, videography and coding for Computer Science students.",
-  bullets: [ "Main speaker for the design session." ],
-  position: 3
 
 puts "Seeded: #{Experience.count} experiences, #{Project.count} projects, #{SkillGroup.count} skill groups, " \
      "#{Education.count} education entries, #{Organization.count} organisations."

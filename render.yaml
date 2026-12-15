@@ -9,6 +9,8 @@ services:
         sync: false
       - key: RAILS_LOG_LEVEL
         value: info
+      - key: RESEND_API_KEY
+        sync: false
       - key: SMTP_ADDRESS
         sync: false
       - key: SMTP_PORT

@@ -919,6 +919,84 @@
   .edu-row--has-logo:hover .edu-row__logo,
   .edu-row--has-logo:focus-visible .edu-row__logo { opacity: 1; }
 
+  /* --- 2-column horizontal boxed Organisations grid ------------------------ */
+  .org-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--col-gap);
+  }
+  @media (min-width: 48rem) {
+    .org-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  .org-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: clamp(1.5rem, 2.8vw, 2.25rem);
+    border: 1px solid var(--color-rule);
+    border-radius: var(--radius-sm);
+    background: var(--color-paper);
+    transition: border-color 220ms var(--ease), transform 220ms var(--ease);
+  }
+  .org-card:hover,
+  .org-card:focus-visible {
+    border-color: var(--color-ink);
+    transform: translateY(-2px);
+  }
+
+  .org-card__top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--color-rule);
+  }
+  .org-card__num,
+  .org-card__arrow {
+    color: var(--color-muted);
+    transition: color 160ms var(--ease), transform 200ms var(--ease);
+  }
+  .org-card:hover .org-card__num,
+  .org-card:hover .org-card__arrow { color: var(--color-accent); }
+  .org-card:hover .org-card__arrow { transform: translateX(3px); }
+
+  .org-card__body {
+    position: relative;
+    flex: 1 1 auto;
+    margin-block: 1.5rem;
+    min-height: 10rem;
+  }
+  .org-card__text { transition: opacity 220ms var(--ease); }
+  .org-card__logo {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 220ms var(--ease);
+  }
+  .org-card__logo img {
+    max-height: 8.5rem;
+    max-width: 85%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+  }
+
+  .org-card--has-logo:hover .org-card__text,
+  .org-card--has-logo:focus-visible .org-card__text { opacity: 0; }
+  .org-card--has-logo:hover .org-card__logo,
+  .org-card--has-logo:focus-visible .org-card__logo { opacity: 1; }
+
+  .org-card__foot {
+    padding-top: 1rem;
+    border-top: 1px solid var(--color-rule);
+  }
+
   @media (min-width: 64rem) {
     .edu-row {
       grid-template-columns: 3.5rem minmax(0, 3fr) minmax(0, 5fr) 1.25rem;

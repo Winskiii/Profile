@@ -21,4 +21,12 @@
     <priority>0.7</priority>
   </url>
 <% end %>
+<% @organizations.each do |organization| %>
+  <url>
+    <loc><%= @base_url %><%= organization_path(organization) %></loc>
+    <lastmod><%= organization.updated_at.utc.iso8601 %></lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+<% end %>
 </urlset>

@@ -5,36 +5,52 @@
     <div class="section__body">
       <h2 id="organisations-heading" class="sr-only">Organisations</h2>
 
-      <div>
-        <% @organizations.each do |org| %>
-          <article class="row">
-            <div class="row__meta">
-              <p class="mono row__date"><%= org.period_label %></p>
-              <% if org.location.present? %>
-                <p class="label"><%= org.location %></p>
-              <% end %>
-            </div>
+      <ol class="org-grid">
+        <% @organizations.each_with_index do |org, idx| %>
+          <% logo_path = organization_logo_path(org) %>
+          <li>
+            <%= link_to organization_path(org), class: "org-card #{'org-card--has-logo' if logo_path}" do %>
+              <div class="org-card__top">
+                <div class="flex items-baseline gap-3">
+                  <span class="mono org-card__num"><%= format("%02d", idx + 1) %></span>
+                  <span class="mono row__date"><%= org.period_label %></span>
+                </div>
+                <span class="org-card__arrow" aria-hidden="true"><%= arrow_mark %></span>
+              </div>
 
-            <div>
-              <h3 class="row__title">
-                <%= org.role %> <span class="at">at</span> <%= org.name %>
-              </h3>
+              <div class="org-card__body">
+                <div class="org-card__text">
+                  <h3 class="row__title">
+                    <%= org.role %> <span class="at">at</span> <%= org.name %>
+                  </h3>
 
-              <% if org.description.present? %>
-                <p class="mt-2 measure muted"><%= org.description %></p>
-              <% end %>
-
-              <% if org.bullets.present? %>
-                <ul class="dash-list row__body">
-                  <% org.bullets.each do |bullet| %>
-                    <li><%= bullet %></li>
+                  <% if org.description.present? %>
+                    <p class="mt-3 muted text-small"><%= org.description %></p>
                   <% end %>
-                </ul>
+
+                  <% if org.bullets.present? %>
+                    <ul class="dash-list mt-4 text-small">
+                      <% org.bullets.each do |bullet| %>
+                        <li><%= bullet %></li>
+                      <% end %>
+                    </ul>
+                  <% end %>
+                </div>
+
+                <% if logo_path %>
+                  <div class="org-card__logo" aria-hidden="true">
+                    <%= image_tag logo_path, alt: "", loading: "lazy", decoding: "async" %>
+                  </div>
+                <% end %>
+              </div>
+
+              <% if org.location.present? %>
+                <p class="label org-card__foot"><%= org.location %></p>
               <% end %>
-            </div>
-          </article>
+            <% end %>
+          </li>
         <% end %>
-      </div>
+      </ol>
     </div>
   </div>
 </section>

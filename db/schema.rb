@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_15_065710) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_15_084334) do
   create_table "educations", force: :cascade do |t|
     t.string "school", null: false
     t.string "degree", null: false
@@ -66,7 +66,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_15_065710) do
     t.integer "position", default: 0, null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "slug", null: false
     t.index ["name", "role"], name: "index_organizations_on_name_and_role", unique: true
+    t.index ["slug"], name: "index_organizations_on_slug", unique: true
   end
 
   create_table "projects", force: :cascade do |t|

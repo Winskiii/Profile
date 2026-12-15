@@ -44,8 +44,11 @@ class PortfolioTest < ActionDispatch::IntegrationTest
     @organization = Organization.create!(
       name: "HMTC ITS",
       role: "Deputy Head of Documentation Bureau",
+      slug: "hmtc-its",
       location: "Surabaya",
       period_label: "Aug 2024 – Jan 2026",
+      description: "Informatics student association at ITS.",
+      bullets: [ "Documented events across two terms." ],
       position: 1
     )
   end
@@ -63,6 +66,7 @@ class PortfolioTest < ActionDispatch::IntegrationTest
     assert_select "#education", /Institut Teknologi Sepuluh Nopember/
     assert_select "#education .edu-row__logo img"
     assert_select "#organisations", /HMTC ITS/
+    assert_select "#organisations .org-card__logo img"
     assert_select "#off-the-clock"
     assert_select "#contact"
 
@@ -144,6 +148,16 @@ class PortfolioTest < ActionDispatch::IntegrationTest
     assert_response :not_found
   end
 
+  test "GET /organizations/:slug renders organisation detail with color logo and 404s unknown slug" do
+    get organization_path(@organization)
+    assert_response :success
+    assert_select "h1", "HMTC ITS"
+    assert_select ".edu-head__logo img"
+
+    get organization_path(slug: "unknown-org")
+    assert_response :not_found
+  end
+
   test "GET /educations/short-courses renders all 8 certificates and credential links" do
     short_courses = Education.create!(
       school: "Short courses",
@@ -178,6 +192,7 @@ class PortfolioTest < ActionDispatch::IntegrationTest
     assert_includes response.body, "<loc>http://www.example.com/</loc>"
     assert_includes response.body, "<loc>http://www.example.com/projects/alivia-residence</loc>"
     assert_includes response.body, "<loc>http://www.example.com/educations/its-surabaya</loc>"
+    assert_includes response.body, "<loc>http://www.example.com/organizations/hmtc-its</loc>"
   end
 
   test "custom 404 and 500 error routes render in the site design" do

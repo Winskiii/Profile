@@ -135,6 +135,33 @@ module AssetPresenceHelper
     asset_image_exists?(path) ? path : nil
   end
 
+  def organization_logo_path(organization)
+    path = "organizations/logos/#{organization.slug}.png"
+    asset_image_exists?(path) ? path : nil
+  end
+
+  def organization_color_logo_path(organization)
+    path = "organizations/logos/#{organization.slug}-color.png"
+    asset_image_exists?(path) ? path : nil
+  end
+
+  def organization_photos(organization)
+    dir = Pathname.new(AssetPresenceHelper.images_root).join("organizations", organization.slug)
+    return [] unless Dir.exist?(dir)
+
+    files = Dir.children(dir)
+      .select { |name| FRAME_EXTENSIONS.include?(File.extname(name).downcase) && File.file?(dir.join(name)) }
+      .sort_by { |name| [ name.scan(/\d+/).first.to_i, name.downcase ] }
+
+    files.each_with_index.map do |filename, index|
+      {
+        filename: filename,
+        asset_path: "organizations/#{organization.slug}/#{filename}",
+        number: format("%02d", index + 1)
+      }
+    end
+  end
+
   def resume_available?
     File.file?(Rails.root.join("public/resume.pdf"))
   end
