@@ -71,23 +71,37 @@
       </div>
 
       <div id="mobile-nav-panel" class="site-nav__panel wrap" data-nav-target="panel" hidden>
-        <nav aria-label="Mobile">
-          <%= link_to "About", root_path(anchor: "about"), data: { action: "click->nav#close" } %>
-          <%= link_to "Experience", root_path(anchor: "experience"), data: { action: "click->nav#close" } %>
-          <%= link_to "Work", root_path(anchor: "work"), data: { action: "click->nav#close" } %>
-          <%= link_to "Skills", root_path(anchor: "skills"), data: { action: "click->nav#close" } %>
-          <%= link_to "Education", root_path(anchor: "education"), data: { action: "click->nav#close" } %>
-          <%= link_to "Organisations", root_path(anchor: "organisations"), data: { action: "click->nav#close" } %>
-          <%= link_to "Off the Clock", root_path(anchor: "off-the-clock"), data: { action: "click->nav#close" } %>
-          <%= link_to "Contact", root_path(anchor: "contact"), data: { action: "click->nav#close" } %>
-          <%= link_to "Download Résumé ↗", resume_path, data: { turbo: false, action: "click->nav#close" } %>
+        <nav class="site-nav__mobile-grid" aria-label="Mobile">
+          <% [
+            [ "01", "About", "about" ],
+            [ "02", "Experience", "experience" ],
+            [ "03", "Work", "work" ],
+            [ "04", "Skills", "skills" ],
+            [ "05", "Education", "education" ],
+            [ "06", "Organisations", "organisations" ],
+            [ "07", "Off the Clock", "off-the-clock" ],
+            [ "08", "Contact", "contact" ]
+          ].each do |num, title, anchor| %>
+            <%= link_to root_path(anchor: anchor), class: "site-nav__mobile-link", data: { action: "click->nav#close" } do %>
+              <span class="mono muted"><%= num %></span>
+              <span><%= title %></span>
+            <% end %>
+          <% end %>
         </nav>
-        <p class="label"
-           data-controller="clock"
-           data-clock-zone-value="<%= Site.time_zone %>"
-           data-clock-label-value="<%= Site.time_zone_label %>">
-          <span class="clock__dot" aria-hidden="true"></span><%= Site.location_label %>, <time data-clock-target="time"><%= local_now %> <%= Site.time_zone_label %></time>
-        </p>
+
+        <div class="site-nav__mobile-foot">
+          <%= link_to resume_path, class: "resume-cta", data: { turbo: false, action: "click->nav#close" } do %>
+            <span>Résumé</span>
+            <%= external_mark(css_class: "resume-cta__arrow") %>
+          <% end %>
+
+          <p class="label site-nav__mobile-clock"
+             data-controller="clock"
+             data-clock-zone-value="<%= Site.time_zone %>"
+             data-clock-label-value="<%= Site.time_zone_label %>">
+            <span class="clock__dot" aria-hidden="true"></span><%= Site.location_label %>, <time data-clock-target="time"><%= local_now %> <%= Site.time_zone_label %></time>
+          </p>
+        </div>
       </div>
     </div>
   </header>
