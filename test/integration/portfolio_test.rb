@@ -148,11 +148,12 @@ class PortfolioTest < ActionDispatch::IntegrationTest
     assert_response :not_found
   end
 
-  test "GET /organizations/:slug renders organisation detail with color logo and 404s unknown slug" do
+  test "GET /organizations/:slug renders organisation detail with color logo and carousel, and 404s unknown slug" do
     get organization_path(@organization)
     assert_response :success
     assert_select "h1", "HMTC ITS"
     assert_select ".edu-head__logo img"
+    assert_select ".carousel__media img", minimum: 9
 
     get organization_path(slug: "unknown-org")
     assert_response :not_found

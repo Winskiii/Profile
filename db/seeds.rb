@@ -209,7 +209,7 @@ upsert Project, { slug: "ar-waste-sorting-game" },
   [ "Data & AI", [ "Python", "SQL", "Machine learning classification", "YOLO object detection", "Roboflow", "Ray Tune" ] ],
   [ "Security & Process", [ "SDLC governance", "SSDLC", "OWASP Top 10", "Requirements analysis" ] ],
   [ "Design & Media", [ "Figma (UI/UX prototyping, design systems, user flow mapping)", "Photography", "Video editing" ] ],
-  [ "Software used", [ "Antigravity", "Figma", "SAP", "BurpSuite", "OWASP ZAP 2.17.0", "Adobe (Photoshop, Premiere Pro, Lightroom, Acrobat)", "Anaconda", "MySQL", "PostgreSQL", "HeidiSQL", "MongoDB", "XAMPP", "Postman", "Eclipse IDE", "LiClipse", "Docker", "Unity", "Canva" ] ],
+  [ "Software used", [ "Antigravity", "Figma", "SAP", "BurpSuite", "OWASP ZAP 2.17.0", "Adobe (Photoshop, Premiere Pro, Lightroom, Acrobat)", "Anaconda", "Android Studio", "Blender", "MySQL", "PostgreSQL", "HeidiSQL", "MongoDB", "XAMPP", "Postman", "Eclipse IDE", "LiClipse", "Docker", "Unity", "Canva" ] ],
   [ "Working style", [ "Leadership", "Teamwork", "Team management", "Problem solving", "Public speaking" ] ]
 ].each_with_index do |(name, items), index|
   upsert SkillGroup, { name: name }, items: items, position: index + 1

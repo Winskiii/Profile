@@ -3,6 +3,8 @@ module AssetPresenceHelper
   LOGO_EXTENSIONS  = %w[.svg .png .jpg .jpeg .webp].freeze
   LOGO_LABELS = {
     "anaconda" => "Anaconda",
+    "androidstudio" => "Android Studio",
+    "blender" => "Blender",
     "burpsuite" => "BurpSuite",
     "chakraui" => "Chakra UI",
     "cloudflareworkers" => "Cloudflare",
