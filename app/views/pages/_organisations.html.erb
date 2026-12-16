@@ -7,7 +7,7 @@
 
       <ol class="org-grid">
         <% @organizations.each_with_index do |org, idx| %>
-          <% logo_path = organization_logo_path(org) %>
+          <% logo_path = organization_color_logo_path(org) || organization_logo_path(org) %>
           <li>
             <%= link_to organization_path(org), class: "org-card #{'org-card--has-logo' if logo_path}" do %>
               <div class="org-card__top">

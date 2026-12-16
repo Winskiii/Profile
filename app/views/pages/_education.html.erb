@@ -7,7 +7,7 @@
 
       <ol class="index">
         <% @educations.each_with_index do |edu, idx| %>
-          <% logo_path = education_logo_path(edu) %>
+          <% logo_path = education_color_logo_path(edu) || education_logo_path(edu) %>
           <li>
             <%= link_to education_path(edu), class: "edu-row #{'edu-row--has-logo' if logo_path}" do %>
               <span class="mono edu-row__num"><%= format("%02d", idx + 1) %></span>

@@ -1,57 +1,205 @@
 <% local_now = Time.current.in_time_zone(Site.time_zone).strftime("%H:%M") %>
+<% nav_items = [
+  [ "About", "about" ],
+  [ "Experience", "experience" ],
+  [ "Work", "work" ],
+  [ "Skills", "skills" ],
+  [ "Education", "education" ],
+  [ "Off the Clock", "off-the-clock" ],
+  [ "Contact", "contact" ]
+] %>
 <header class="site-nav" data-controller="nav">
-  <div class="wrap site-nav__bar">
-    <div class="flex items-baseline gap-6 min-w-0">
-      <%= link_to root_path, class: "site-nav__name" do %>
-        Winston Sitranata
-      <% end %>
+    <div class="site-nav__shell">
+      <div class="wrap site-nav__bar">
+        <div class="flex items-center gap-5 min-w-0">
+          <%= link_to root_path, class: "site-nav__name" do %>
+            Winston Sitranata
+          <% end %>
 
-      <span class="label site-nav__clock"
-            data-controller="clock"
-            data-clock-zone-value="<%= Site.time_zone %>"
-            data-clock-label-value="<%= Site.time_zone_label %>"
-            aria-label="Local time in <%= Site.location_label %>">
-        <span class="clock__dot" aria-hidden="true"></span><%= Site.location_label %>, <time data-clock-target="time"><%= local_now %> <%= Site.time_zone_label %></time>
-      </span>
+          <div class="status-pill site-nav__clock" tabindex="0">
+            <span class="label"
+                  data-controller="clock"
+                  data-clock-zone-value="<%= Site.time_zone %>"
+                  data-clock-label-value="<%= Site.time_zone_label %>"
+                  aria-label="Local time in <%= Site.location_label %>">
+              <span class="clock__dot" aria-hidden="true"></span><%= Site.location_label %>, <time data-clock-target="time"><%= local_now %> <%= Site.time_zone_label %></time>
+            </span>
+            <div class="status-tooltip" role="tooltip">
+              <p class="status-tooltip__title">IT Staff (ABAP &amp; Fullstack) at Duniatex Group</p>
+              <p class="status-tooltip__sub">Open to SAP consulting &amp; full-stack roles</p>
+            </div>
+          </div>
+        </div>
+
+        <nav class="site-nav__links" aria-label="Primary" data-nav-target="links">
+          <% nav_items.each do |label, anchor| %>
+            <%= link_to root_path(anchor: anchor),
+                  class: "site-nav__link",
+                  data: { nav_target: "link", section: anchor } do %>
+              <span class="nav-roll">
+                <span class="nav-roll__top"><%= label %></span>
+                <span class="nav-roll__bottom" aria-hidden="true"><%= label %></span>
+              </span>
+            <% end %>
+          <% end %>
+          <span class="site-nav__indicator" data-nav-target="indicator" aria-hidden="true"></span>
+        </nav>
+
+        <div class="site-nav__actions">
+          <%= link_to resume_path, class: "resume-cta", data: { turbo: false } do %>
+            <span>Résumé</span>
+            <%= external_mark(css_class: "resume-cta__arrow") %>
+          <% end %>
+
+          <button type="button"
+                  class="cmd-trigger"
+                  data-action="click->command#open"
+                  aria-label="Open command menu (Ctrl+K or Cmd+K)"
+                  title="Quick jump (Ctrl+K / ⌘K)">
+            <kbd data-command-target="shortcut">Ctrl K</kbd>
+          </button>
+        </div>
+
+        <button type="button"
+                class="site-nav__toggle"
+                data-nav-target="toggle"
+                data-action="click->nav#toggle"
+                aria-expanded="false"
+                aria-controls="mobile-nav-panel">
+          Menu
+        </button>
+      </div>
+
+      <div id="mobile-nav-panel" class="site-nav__panel wrap" data-nav-target="panel" hidden>
+        <nav aria-label="Mobile">
+          <%= link_to "About", root_path(anchor: "about"), data: { action: "click->nav#close" } %>
+          <%= link_to "Experience", root_path(anchor: "experience"), data: { action: "click->nav#close" } %>
+          <%= link_to "Work", root_path(anchor: "work"), data: { action: "click->nav#close" } %>
+          <%= link_to "Skills", root_path(anchor: "skills"), data: { action: "click->nav#close" } %>
+          <%= link_to "Education", root_path(anchor: "education"), data: { action: "click->nav#close" } %>
+          <%= link_to "Organisations", root_path(anchor: "organisations"), data: { action: "click->nav#close" } %>
+          <%= link_to "Off the Clock", root_path(anchor: "off-the-clock"), data: { action: "click->nav#close" } %>
+          <%= link_to "Contact", root_path(anchor: "contact"), data: { action: "click->nav#close" } %>
+          <%= link_to "Download Résumé ↗", resume_path, data: { turbo: false, action: "click->nav#close" } %>
+        </nav>
+        <p class="label"
+           data-controller="clock"
+           data-clock-zone-value="<%= Site.time_zone %>"
+           data-clock-label-value="<%= Site.time_zone_label %>">
+          <span class="clock__dot" aria-hidden="true"></span><%= Site.location_label %>, <time data-clock-target="time"><%= local_now %> <%= Site.time_zone_label %></time>
+        </p>
+      </div>
     </div>
+  </header>
 
-    <nav class="site-nav__links" aria-label="Primary">
-      <%= link_to "About", root_path(anchor: "about"), class: "site-nav__link" %>
-      <%= link_to "Experience", root_path(anchor: "experience"), class: "site-nav__link" %>
-      <%= link_to "Work", root_path(anchor: "work"), class: "site-nav__link" %>
-      <%= link_to "Skills", root_path(anchor: "skills"), class: "site-nav__link" %>
-      <%= link_to "Off the Clock", root_path(anchor: "off-the-clock"), class: "site-nav__link" %>
-      <%= link_to "Contact", root_path(anchor: "contact"), class: "site-nav__link" %>
-      <%= link_to "Résumé", resume_path, class: "site-nav__link site-nav__link--resume", data: { turbo: false } %>
-    </nav>
+  <div class="cmd-backdrop"
+       data-command-target="modal"
+       data-action="click->command#backdropClick"
+       role="dialog"
+       aria-modal="true"
+       aria-label="Quick command menu"
+       hidden>
+    <div class="cmd-dialog">
+      <div class="cmd-dialog__head">
+        <input type="text"
+               class="cmd-dialog__input"
+               placeholder="Jump to a section or run an action…"
+               autocomplete="off"
+               spellcheck="false"
+               data-command-target="input"
+               data-action="input->command#filter">
+        <button type="button" class="cmd-dialog__esc mono" data-action="click->command#close">ESC</button>
+      </div>
 
-    <button type="button"
-            class="site-nav__toggle"
-            data-nav-target="toggle"
-            data-action="click->nav#toggle"
-            aria-expanded="false"
-            aria-controls="mobile-nav-panel">
-      Menu
-    </button>
+      <div class="cmd-dialog__body">
+        <p class="cmd-dialog__group label">Sections</p>
+        <% [
+          [ "01", "About", "about", "about bio profile" ],
+          [ "02", "Experience", "experience", "experience work duniatex alivia pln" ],
+          [ "03", "Selected Work", "work", "work projects portfolio abap react" ],
+          [ "04", "Skills", "skills", "skills sap web software tools" ],
+          [ "05", "Education", "education", "education its loyola courses certificates" ],
+          [ "06", "Organisations", "organisations", "organisations hmtc idsecconf" ],
+          [ "07", "Off the Clock", "off-the-clock", "off the clock photography hobbies" ],
+          [ "08", "Contact", "contact", "contact email message whatsapp" ]
+        ].each do |num, title, anchor, keywords| %>
+          <%= link_to root_path(anchor: anchor),
+                class: "cmd-item",
+                data: { command_target: "item", keywords: keywords, action: "click->command#close" } do %>
+            <span class="cmd-item__left">
+              <span class="mono muted"><%= num %></span>
+              <span><%= title %></span>
+            </span>
+            <span class="mono muted">Jump</span>
+          <% end %>
+        <% end %>
+
+        <p class="cmd-dialog__group label">Quick Actions</p>
+        <button type="button"
+                class="cmd-item"
+                data-command-target="item"
+                data-keywords="copy email mail winstonjuliand"
+                data-action="click->command#copyEmail">
+          <span class="cmd-item__left">
+            <span class="mono text-accent">@</span>
+            <span>Copy email address</span>
+          </span>
+          <span class="mono muted" data-command-target="copyLabel"><%= Site.email %></span>
+        </button>
+
+        <%= link_to resume_path,
+              class: "cmd-item",
+              data: { turbo: false, command_target: "item", keywords: "resume cv pdf download", action: "click->command#close" } do %>
+          <span class="cmd-item__left">
+            <span class="mono text-accent">↓</span>
+            <span>Download Résumé (PDF)</span>
+          </span>
+          <span class="mono muted">PDF</span>
+        <% end %>
+
+        <%= link_to Site.github_url,
+              class: "cmd-item",
+              target: "_blank",
+              rel: "noopener noreferrer",
+              data: { command_target: "item", keywords: "github code repos winskiii", action: "click->command#close" } do %>
+          <span class="cmd-item__left">
+            <span class="mono muted">↗</span>
+            <span>Open GitHub</span>
+          </span>
+          <span class="mono muted">@Winskiii</span>
+        <% end %>
+
+        <%= link_to Site.linkedin_url,
+              class: "cmd-item",
+              target: "_blank",
+              rel: "noopener noreferrer",
+              data: { command_target: "item", keywords: "linkedin profile connect", action: "click->command#close" } do %>
+          <span class="cmd-item__left">
+            <span class="mono muted">↗</span>
+            <span>Open LinkedIn</span>
+          </span>
+          <span class="mono muted">/in/winston-sitranata</span>
+        <% end %>
+
+        <%= link_to Site.whatsapp_url,
+              class: "cmd-item",
+              target: "_blank",
+              rel: "noopener noreferrer",
+              data: { command_target: "item", keywords: "whatsapp chat message", action: "click->command#close" } do %>
+          <span class="cmd-item__left">
+            <span class="mono muted">↗</span>
+            <span>Chat on WhatsApp</span>
+          </span>
+          <span class="mono muted">Open chat</span>
+        <% end %>
+
+        <p class="cmd-dialog__empty muted" data-command-target="empty" hidden>No matching commands.</p>
+      </div>
+
+      <div class="cmd-dialog__foot mono">
+        <span>↑↓ Navigate</span>
+        <span>↵ Open</span>
+        <span>ESC Close</span>
+      </div>
+    </div>
   </div>
-
-  <div id="mobile-nav-panel" class="site-nav__panel wrap" data-nav-target="panel" hidden>
-    <nav aria-label="Mobile">
-      <%= link_to "About", root_path(anchor: "about"), data: { action: "click->nav#close" } %>
-      <%= link_to "Experience", root_path(anchor: "experience"), data: { action: "click->nav#close" } %>
-      <%= link_to "Work", root_path(anchor: "work"), data: { action: "click->nav#close" } %>
-      <%= link_to "Skills", root_path(anchor: "skills"), data: { action: "click->nav#close" } %>
-      <%= link_to "Education", root_path(anchor: "education"), data: { action: "click->nav#close" } %>
-      <%= link_to "Organisations", root_path(anchor: "organisations"), data: { action: "click->nav#close" } %>
-      <%= link_to "Off the Clock", root_path(anchor: "off-the-clock"), data: { action: "click->nav#close" } %>
-      <%= link_to "Contact", root_path(anchor: "contact"), data: { action: "click->nav#close" } %>
-      <%= link_to "Download Résumé", resume_path, data: { turbo: false, action: "click->nav#close" } %>
-    </nav>
-    <p class="label"
-       data-controller="clock"
-       data-clock-zone-value="<%= Site.time_zone %>"
-       data-clock-label-value="<%= Site.time_zone_label %>">
-      <span class="clock__dot" aria-hidden="true"></span><%= Site.location_label %>, <time data-clock-target="time"><%= local_now %> <%= Site.time_zone_label %></time>
-    </p>
-  </div>
-</header>

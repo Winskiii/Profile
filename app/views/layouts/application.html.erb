@@ -11,7 +11,7 @@
     <%= javascript_importmap_tags %>
   </head>
 
-  <body class="bg-paper text-ink">
+  <body class="bg-paper text-ink" data-controller="command" data-command-email-value="<%= Site.email %>">
     <a href="#main" class="skip-link">Skip to content</a>
     <%= render "shared/nav" %>
 

@@ -11,15 +11,23 @@
       <% if frames.any? %>
         <div class="frames">
           <% frames.each do |frame| %>
-            <figure class="frames__item">
-              <%= image_tag frame[:asset_path],
-                    alt: frame[:caption] || "Photograph frame #{frame[:number]} by #{Site.name}",
-                    loading: "lazy",
-                    decoding: "async" %>
-              <figcaption class="frames__caption">
-                <b>Fig. <%= frame[:number] %></b>
+            <figure class="frames__item" tabindex="0">
+              <div class="frames__media <%= 'cap-curtain' if frame[:caption].present? %>">
+                <%= image_tag frame[:asset_path],
+                      alt: frame[:caption] || "Photograph #{frame[:number]} by #{Site.name}",
+                      loading: "lazy",
+                      decoding: "async" %>
                 <% if frame[:caption].present? %>
-                  <span><%= frame[:caption] %></span>
+                  <div class="cap-panel" aria-hidden="true">
+                    <span class="cap-panel__kicker mono"><%= frame[:number] %></span>
+                    <p class="cap-panel__text"><%= frame[:caption] %></p>
+                  </div>
+                <% end %>
+              </div>
+              <figcaption class="frames__caption">
+                <b><%= frame[:number] %></b>
+                <% if frame[:caption].present? %>
+                  <span class="frames__caption-touch"><%= frame[:caption] %></span>
                 <% end %>
               </figcaption>
             </figure>

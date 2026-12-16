@@ -1,8 +1,13 @@
-# Optional captions for the "Off the Clock" photography section.
+# Captions for the "Off the Clock" photography section.
 # Key = filename inside app/assets/images/frames/, value = one-line caption.
-# Frames without a caption show only their number ("Fig. 03").
-#
-# Example:
-#   frame-01.jpg: "Morning run, Simpang Lima, Semarang"
-#   frame-04.jpg: "HMTC field day, ITS"
-{}
+# Desktop: shown as a subtle dark gradient overlay on hover.
+# Touchscreens: shown cleanly underneath next to the frame number.
+frame-01.jpg: "21 km morning ride in Semarang"
+frame-02.jpg: "Day trip with uni friends at Batu Bengkung Beach, Malang"
+frame-03.jpg: "Graduation day at ITS"
+frame-04.jpg: "Event photography at IDSECCONF 2024"
+frame-05.jpg: "Morning run at Jatim Seger Athletic Field, Surabaya"
+frame-06.jpg: "On the cliff overlooking Batu Bengkung Beach"
+frame-07.jpg: "Undergraduate thesis consultation"
+frame-08.jpg: "Editing an HMTC project in Premiere Pro"
+frame-09.jpg: "Mini soccer with hometown friends in Semarang"

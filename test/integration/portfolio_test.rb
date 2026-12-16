@@ -58,6 +58,12 @@ class PortfolioTest < ActionDispatch::IntegrationTest
     assert_response :success
 
     assert_select "h1", /Winston/
+    assert_select ".site-nav__indicator"
+    assert_select ".nav-roll", minimum: 6
+    assert_select ".resume-cta"
+    assert_select ".cmd-trigger"
+    assert_select ".cmd-backdrop"
+    assert_select ".status-tooltip"
     assert_select "#about"
     assert_select "#experience", /Duniatex Group/
     assert_select "#work", /Alivia Residence Website/
