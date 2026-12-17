@@ -58,6 +58,8 @@ class PortfolioTest < ActionDispatch::IntegrationTest
     assert_response :success
 
     assert_select "h1", /Winston/
+    assert_select "#scroll-progress"
+    assert_select ".lightbox"
     assert_select ".site-nav__indicator"
     assert_select ".nav-roll", minimum: 6
     assert_select ".resume-cta"
@@ -67,6 +69,7 @@ class PortfolioTest < ActionDispatch::IntegrationTest
     assert_select "#about"
     assert_select "#experience", /Duniatex Group/
     assert_select "#work", /Alivia Residence Website/
+    assert_select "#work .work-preview", count: 0
     assert_select "#skills", /SAP ABAP/
     assert_select "#skills .vreel__icon", minimum: 20
     assert_select "#education", /Institut Teknologi Sepuluh Nopember/

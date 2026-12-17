@@ -65,6 +65,13 @@ export default class extends Controller {
     if (window.scrollY < 160 && this.activeHref !== null) {
       this.setActiveLink(null)
     }
+
+    const bar = document.getElementById("scroll-progress")
+    if (bar) {
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight
+      const ratio = maxScroll > 0 ? Math.min(Math.max(window.scrollY / maxScroll, 0), 1) : 0
+      bar.style.transform = `scaleX(${ratio})`
+    }
   }
 
   setupScrollSpy() {

@@ -116,6 +116,21 @@
     font-feature-settings: "kern", "liga";
     -webkit-font-smoothing: antialiased;
     min-height: 100vh;
+    position: relative;
+  }
+
+  /* Subtle archival paper grain overlay */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    pointer-events: none;
+    background-image: url("grain.svg");
+    background-repeat: repeat;
+    background-size: 180px 180px;
+    opacity: 0.04;
+    mix-blend-mode: multiply;
   }
 
   h1, h2, h3, h4 {
@@ -300,6 +315,21 @@
     color: var(--color-paper);
   }
   .btn[disabled] { opacity: 0.6; cursor: progress; }
+
+  /* --- Scroll progress hairline -------------------------------------------- */
+  .scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    z-index: 70;
+    background: var(--color-accent);
+    transform: scaleX(0);
+    transform-origin: left center;
+    pointer-events: none;
+    will-change: transform;
+  }
 
   /* --- Navigation ---------------------------------------------------------- */
   .skip-link {
@@ -1105,6 +1135,9 @@
   .frames__item {
     min-width: 0;
   }
+  .frames__item--zoom {
+    cursor: zoom-in;
+  }
   .frames__media {
     position: relative;
     overflow: hidden;
@@ -1532,6 +1565,15 @@
 
   .carousel__link { display: block; }
   .carousel__link:hover .carousel__caption { color: var(--color-accent); }
+  .carousel__zoom {
+    display: block;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    text-align: left;
+    cursor: zoom-in;
+  }
+  .carousel__zoom:hover .carousel__caption { color: var(--color-accent); }
 
   .carousel__media {
     height: clamp(13rem, 24vw, 20rem);
@@ -1567,6 +1609,115 @@
     overflow: hidden;
     text-overflow: ellipsis;
   }
+
+  /* --- Lightbox modal ------------------------------------------------------- */
+  body.lightbox-open { overflow: hidden; }
+
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 110;
+    display: flex;
+    flex-direction: column;
+    background: rgba(26, 24, 20, 0.94);
+    color: var(--color-paper);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+  .lightbox[hidden] { display: none; }
+
+  .lightbox__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem var(--gutter);
+    border-bottom: 1px solid var(--color-ink-rule);
+  }
+  .lightbox__counter { color: var(--color-ink-muted); font-size: 0.75rem; letter-spacing: 0.1em; }
+  .lightbox__close {
+    padding: 0.35rem 0.7rem;
+    border: 1px solid var(--color-ink-rule);
+    border-radius: var(--radius-xs);
+    color: var(--color-paper);
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: border-color 160ms var(--ease), color 160ms var(--ease);
+  }
+  .lightbox__close:hover,
+  .lightbox__close:focus-visible {
+    border-color: var(--color-accent-on-dark);
+    color: var(--color-accent-on-dark);
+  }
+
+  .lightbox__stage {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: clamp(0.5rem, 2vw, 2rem);
+    padding: clamp(1rem, 3vw, 2rem) var(--gutter);
+  }
+  .lightbox__nav {
+    width: 2.75rem;
+    height: 2.75rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--color-ink-rule);
+    border-radius: 9999px;
+    color: var(--color-paper);
+    font-size: 1rem;
+    cursor: pointer;
+    transition: border-color 160ms var(--ease), color 160ms var(--ease), background-color 160ms var(--ease);
+  }
+  .lightbox__nav[hidden] { display: none; }
+  .lightbox__nav:hover,
+  .lightbox__nav:focus-visible {
+    border-color: var(--color-accent-on-dark);
+    color: var(--color-accent-on-dark);
+  }
+
+  .lightbox__figure {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    max-height: 100%;
+  }
+  .lightbox__img {
+    max-width: 100%;
+    max-height: calc(100vh - 11rem);
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border: 1px solid var(--color-ink-rule);
+    border-radius: var(--radius-sm);
+    background: #11100E;
+  }
+  .lightbox__foot {
+    margin-top: 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: center;
+    gap: 0.5rem 1.5rem;
+    text-align: center;
+  }
+  .lightbox__caption {
+    font-family: var(--font-display);
+    font-size: clamp(1rem, 1.3vw, 1.2rem);
+    font-weight: 380;
+    color: var(--color-paper);
+  }
+  .lightbox__ext {
+    color: var(--color-accent-on-dark);
+    font-size: 0.8125rem;
+  }
+  .lightbox__ext[hidden] { display: none; }
 
   /* --- Visually hidden ------------------------------------------------------ */
   .sr-only-focusable:not(:focus) {
@@ -1618,4 +1769,49 @@
   .vreel { overflow-y: auto; }
   .vreel__track { animation: none; }
   .vreel__group[aria-hidden="true"] { display: none; }
+}
+
+/* ==========================================================================
+   Print stylesheet (Ctrl+P saves a clean recruiter-friendly portfolio PDF)
+   ========================================================================== */
+@media print {
+  body::before,
+  .scroll-progress,
+  .site-nav,
+  .cmd-backdrop,
+  .lightbox,
+  .vreel,
+  .carousel,
+  .btn,
+  .skip-link,
+  #contact_form {
+    display: none !important;
+  }
+
+  html, body {
+    background: #FFFFFF !important;
+    color: #1A1814 !important;
+  }
+  .contact {
+    background: #FFFFFF !important;
+    color: #1A1814 !important;
+    border-top: 1px solid #D9D2C3;
+    padding-block: 2rem !important;
+  }
+  .contact .label,
+  .contact .label__num,
+  .contact .muted {
+    color: #1A1814 !important;
+  }
+  .section {
+    padding-block: 2rem !important;
+    break-inside: avoid;
+  }
+  .section__label {
+    position: static !important;
+  }
+  .reveal-pending {
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }

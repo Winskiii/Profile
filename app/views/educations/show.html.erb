@@ -62,20 +62,18 @@
           <% 2.times do |copy_idx| %>
             <div class="carousel__group" <%= 'aria-hidden="true"'.html_safe if copy_idx == 1 %>>
               <% half_track.each do |photo| %>
+                <% photo_idx = photo[:number].to_i - 1 %>
                 <figure class="carousel__card">
-                  <% if photo[:url].present? %>
-                    <%= link_to photo[:url], class: "carousel__link", target: "_blank", rel: "noopener noreferrer", tabindex: (copy_idx == 1 ? -1 : nil) do %>
-                      <div class="carousel__media">
-                        <%= image_tag photo[:asset_path],
-                              alt: copy_idx.zero? ? (photo[:title] || "#{@education.school} — photo #{photo[:number]}") : "",
-                              loading: copy_idx.zero? ? "eager" : "lazy",
-                              decoding: "async" %>
-                      </div>
-                      <% if photo[:title].present? %>
-                        <figcaption class="carousel__caption mono"><%= photo[:title] %></figcaption>
-                      <% end %>
-                    <% end %>
-                  <% else %>
+                  <button type="button"
+                          class="carousel__zoom"
+                          tabindex="<%= copy_idx == 1 ? -1 : 0 %>"
+                          aria-label="Inspect <%= photo[:title].presence || "#{@education.school} photo #{photo[:number]}" %>"
+                          data-lightbox-group="edu-<%= @education.slug %>"
+                          data-lightbox-index="<%= photo_idx %>"
+                          data-lightbox-src="<%= image_path(photo[:asset_path]) %>"
+                          data-lightbox-caption="<%= [ photo[:title], photo[:issuer] ].compact_blank.join(' — ') %>"
+                          data-lightbox-url="<%= photo[:url] %>"
+                          data-action="click->lightbox#open">
                     <div class="carousel__media">
                       <%= image_tag photo[:asset_path],
                             alt: copy_idx.zero? ? (photo[:title] || "#{@education.school} — photo #{photo[:number]}") : "",
@@ -85,7 +83,7 @@
                     <% if photo[:title].present? %>
                       <figcaption class="carousel__caption mono"><%= photo[:title] %></figcaption>
                     <% end %>
-                  <% end %>
+                  </button>
                 </figure>
               <% end %>
             </div>

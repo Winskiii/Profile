@@ -10,8 +10,16 @@
       <% frames = photography_frames %>
       <% if frames.any? %>
         <div class="frames">
-          <% frames.each do |frame| %>
-            <figure class="frames__item" tabindex="0">
+          <% frames.each_with_index do |frame, idx| %>
+            <figure class="frames__item frames__item--zoom"
+                    tabindex="0"
+                    role="button"
+                    aria-label="Open photograph <%= frame[:number] %><%= ": #{frame[:caption]}" if frame[:caption].present? %>"
+                    data-lightbox-group="off-the-clock"
+                    data-lightbox-index="<%= idx %>"
+                    data-lightbox-src="<%= image_path(frame[:asset_path]) %>"
+                    data-lightbox-caption="<%= frame[:caption] %>"
+                    data-action="click->lightbox#open keydown->lightbox#open">
               <div class="frames__media <%= 'cap-curtain' if frame[:caption].present? %>">
                 <%= image_tag frame[:asset_path],
                       alt: frame[:caption] || "Photograph #{frame[:number]} by #{Site.name}",

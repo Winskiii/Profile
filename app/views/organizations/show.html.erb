@@ -56,13 +56,24 @@
           <% 2.times do |copy_idx| %>
             <div class="carousel__group" <%= 'aria-hidden="true"'.html_safe if copy_idx == 1 %>>
               <% half_track.each do |photo| %>
+                <% photo_idx = photo[:number].to_i - 1 %>
                 <figure class="carousel__card">
-                  <div class="carousel__media">
-                    <%= image_tag photo[:asset_path],
-                          alt: copy_idx.zero? ? "#{@organization.name} — photo #{photo[:number]}" : "",
-                          loading: copy_idx.zero? ? "eager" : "lazy",
-                          decoding: "async" %>
-                  </div>
+                  <button type="button"
+                          class="carousel__zoom"
+                          tabindex="<%= copy_idx == 1 ? -1 : 0 %>"
+                          aria-label="Inspect <%= @organization.name %> photo <%= photo[:number] %>"
+                          data-lightbox-group="org-<%= @organization.slug %>"
+                          data-lightbox-index="<%= photo_idx %>"
+                          data-lightbox-src="<%= image_path(photo[:asset_path]) %>"
+                          data-lightbox-caption="<%= @organization.name %> — <%= photo[:number] %>"
+                          data-action="click->lightbox#open">
+                    <div class="carousel__media">
+                      <%= image_tag photo[:asset_path],
+                            alt: copy_idx.zero? ? "#{@organization.name} — photo #{photo[:number]}" : "",
+                            loading: copy_idx.zero? ? "eager" : "lazy",
+                            decoding: "async" %>
+                    </div>
+                  </button>
                 </figure>
               <% end %>
             </div>

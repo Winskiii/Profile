@@ -1,0 +1,48 @@
+<div class="lightbox"
+     data-lightbox-target="modal"
+     data-action="click->lightbox#backdropClick"
+     role="dialog"
+     aria-modal="true"
+     aria-label="Image viewer"
+     hidden>
+  <div class="lightbox__bar">
+    <span class="mono lightbox__counter" data-lightbox-target="counter">01 / 01</span>
+    <button type="button" class="lightbox__close mono" data-action="click->lightbox#close" aria-label="Close viewer">
+      Close [ESC]
+    </button>
+  </div>
+
+  <div class="lightbox__stage">
+    <button type="button"
+            class="lightbox__nav lightbox__nav--prev mono"
+            data-lightbox-target="prev"
+            data-action="click->lightbox#prev"
+            aria-label="Previous image">
+      &larr;
+    </button>
+
+    <figure class="lightbox__figure">
+      <img src="" alt="" class="lightbox__img" data-lightbox-target="image">
+      <figcaption class="lightbox__foot">
+        <p class="lightbox__caption" data-lightbox-target="caption"></p>
+        <a href="#"
+           class="link mono inline-flex items-baseline gap-1 lightbox__ext"
+           data-lightbox-target="link"
+           target="_blank"
+           rel="noopener noreferrer"
+           hidden>
+          <span>Verify credential</span>
+          <%= external_mark %>
+        </a>
+      </figcaption>
+    </figure>
+
+    <button type="button"
+            class="lightbox__nav lightbox__nav--next mono"
+            data-lightbox-target="next"
+            data-action="click->lightbox#next"
+            aria-label="Next image">
+      &rarr;
+    </button>
+  </div>
+</div>
