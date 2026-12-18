@@ -42,7 +42,7 @@ upsert Experience, { company: "Alivia Residence", role: "Intern" },
   summary: "Designed, built and shipped the company's real estate website.",
   position: 2,
   bullets: [
-    "Designed and built the production real estate website in React, Vite, Tailwind CSS and Framer Motion: listings, unit specs, a mortgage calculator, image galleries and WhatsApp inquiries.",
+    "Designed and built the production real estate website in React, Vite, Tailwind CSS and Framer Motion: listings, unit specs, image galleries and WhatsApp inquiries.",
     "Set up SEO with React Router, React Helmet Async, per-page metadata, canonical URLs, a sitemap, robots.txt and Open Graph tags.",
     "Deployed on Cloudflare Workers with a custom domain and connected Google Search Console.",
     "Owned the whole lifecycle: front end, asset optimisation, deployment, domain setup and maintenance."
@@ -55,7 +55,7 @@ upsert Experience, { company: "PT PLN Nusantara Power", role: "Intern" },
   ends_on: Date.new(2025, 11, 1),
   current: false,
   url: nil,
-  summary: "Security governance for the software development lifecycle.",
+  summary: "Security governance for the software development lifecycle. secure sdlc gudileine for a Generation company subholding of PT PLN Persero",
   position: 3,
   bullets: [
     "Wrote Secure SDLC (SSDLC) guidelines for a Generation Company Subholding of PT PLN (Persero).",
@@ -204,7 +204,7 @@ upsert Project, { slug: "ar-waste-sorting-game" },
 # Skills (plain grouped lists, no levels)
 # ---------------------------------------------------------------------------
 [
-  [ "SAP", [ "SAP ABAP", "SAP BTP (ABAP Environment)", "Eclipse ADT", "ALV Reports", "Dialog Programming", "Smart Forms", "BDC", "RFC/BAPI", "Data Dictionary", "Open SQL" ] ],
+  [ "SAP", [ "SAP ABAP", "Eclipse ADT", "ALV Reports", "Dialog Programming", "Smart Forms", "BDC", "RFC/BAPI", "Data Dictionary", "Open SQL" ] ],
   [ "Web", [ "React", "Next.js", "Rust", "Ruby", "Laravel", "TypeScript", "Vite", "Tailwind CSS", "Chakra UI", "Framer Motion", "Cloudflare Workers", "SEO" ] ],
   [ "Data & AI", [ "Python", "SQL", "Machine learning classification", "YOLO object detection", "Roboflow", "Ray Tune" ] ],
   [ "Security & Process", [ "SDLC governance", "SSDLC", "OWASP Top 10", "Requirements analysis" ] ],

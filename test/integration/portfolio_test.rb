@@ -52,7 +52,7 @@ class PortfolioTest < ActionDispatch::IntegrationTest
       position: 1
     )
   end
-
+  
   test "GET / renders all sections, security headers, and hides raw phone number" do
     get root_path
     assert_response :success

@@ -1,20 +1,32 @@
-<section id="off-the-clock" class="section" aria-labelledby="off-the-clock-heading" data-controller="reveal">
+<section id="off-the-clock" class="section" aria-labelledby="off-the-clock-heading" data-controller="reveal polaroid-stack">
   <div class="wrap grid-12">
     <%= render "shared/section_label", number: "07", title: "Off the Clock" %>
 
     <div class="section__body">
       <h2 id="off-the-clock-heading" class="sr-only">Off the Clock</h2>
 
-      <p class="lede measure"><%= Site.off_the_clock %></p>
-
       <% frames = photography_frames %>
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <p class="lede measure"><%= Site.off_the_clock %></p>
+        <% if frames.any? %>
+          <button type="button"
+                  class="link mono"
+                  data-polaroid-stack-target="toggle"
+                  data-action="click->polaroid-stack#toggle"
+                  aria-pressed="false">
+            Stack photos
+          </button>
+        <% end %>
+      </div>
+
       <% if frames.any? %>
-        <div class="frames">
+        <div class="frames" data-polaroid-stack-target="grid">
           <% frames.each_with_index do |frame, idx| %>
             <figure class="frames__item frames__item--zoom"
                     tabindex="0"
                     role="button"
                     aria-label="Open photograph <%= frame[:number] %><%= ": #{frame[:caption]}" if frame[:caption].present? %>"
+                    data-polaroid-stack-target="card"
                     data-lightbox-group="off-the-clock"
                     data-lightbox-index="<%= idx %>"
                     data-lightbox-src="<%= image_path(frame[:asset_path]) %>"

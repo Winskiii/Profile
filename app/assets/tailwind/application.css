@@ -1134,6 +1134,21 @@
 
   .frames__item {
     min-width: 0;
+    position: relative;
+    transition: transform 780ms cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+  }
+  .frames--no-transition .frames__item {
+    transition: none !important;
+  }
+  .frames--stacked .frames__item {
+    padding: 0.45rem 0.45rem 1.25rem;
+    background: #FAF6EE;
+    border: 1px solid var(--color-rule);
+    border-radius: var(--radius-sm);
+  }
+  .frames--stacked .frames__caption {
+    opacity: 0;
   }
   .frames__item--zoom {
     cursor: zoom-in;
