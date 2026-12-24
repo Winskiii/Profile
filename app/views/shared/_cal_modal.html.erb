@@ -1,0 +1,36 @@
+<% if Site.cal_url.present? %>
+  <div class="cal-backdrop"
+       data-cal-modal-target="modal"
+       data-action="click->cal-modal#backdropClick"
+       role="dialog"
+       aria-modal="true"
+       aria-label="Book a call with <%= Site.name %>"
+       hidden>
+    <div class="cal-dialog">
+      <div class="cal-dialog__head">
+        <div class="flex items-baseline gap-3 min-w-0">
+          <span class="label">Schedule</span>
+          <span class="cal-dialog__title">Book a call with <%= Site.short_name %></span>
+        </div>
+
+        <div class="flex items-center gap-4 flex-none">
+          <%= link_to Site.cal_url, class: "link mono inline-flex items-baseline gap-1 cal-dialog__ext", target: "_blank", rel: "noopener noreferrer" do %>
+            <span>Open in new tab</span>
+            <%= external_mark %>
+          <% end %>
+          <button type="button" class="cmd-dialog__esc mono" data-action="click->cal-modal#close" aria-label="Close booking dialog">
+            ESC
+          </button>
+        </div>
+      </div>
+
+      <div class="cal-dialog__body">
+        <iframe title="Book a call with <%= Site.name %> on Cal.com"
+                class="cal-dialog__frame"
+                data-cal-modal-target="frame"
+                loading="lazy"
+                allow="payment"></iframe>
+      </div>
+    </div>
+  </div>
+<% end %>

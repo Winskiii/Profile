@@ -164,6 +164,14 @@ module AssetPresenceHelper
     end
   end
 
+  def hero_portraits
+    candidates = [
+      { path: "winston.jpg", alt: "Portrait of #{Site.name}", position: "center top" },
+      { path: "winston-graduation.jpg", alt: "#{Site.name} on graduation day at ITS Surabaya", position: "center 65%" }
+    ]
+    candidates.select { |item| asset_image_exists?(item[:path]) }
+  end
+
   def resume_available?
     File.file?(Rails.root.join("public/resume.pdf"))
   end

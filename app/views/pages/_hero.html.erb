@@ -16,16 +16,48 @@
     </h1>
 
     <div class="hero__portrait">
+      <% portraits = hero_portraits %>
       <div class="frame">
-        <div class="frame__img">
-          <%= image_or_todo "winston.jpg",
-                alt: "Portrait of #{Site.name}",
-                todo_label: "TODO: add photo (winston.jpg)",
-                width: 800,
-                height: 1000,
-                fetchpriority: "high",
-                decoding: "async" %>
-        </div>
+        <% if portraits.size > 1 %>
+          <div class="frame__img portrait-carousel"
+               data-controller="portrait-carousel"
+               data-portrait-carousel-interval-value="4500"
+               data-action="mouseenter->portrait-carousel#pause mouseleave->portrait-carousel#resume focusin->portrait-carousel#pause focusout->portrait-carousel#resume">
+            <% portraits.each_with_index do |portrait, idx| %>
+              <%= image_tag portrait[:path],
+                    alt: portrait[:alt],
+                    width: 800,
+                    height: 1000,
+                    fetchpriority: idx.zero? ? "high" : "low",
+                    decoding: "async",
+                    class: "portrait-carousel__slide #{'is-active' if idx.zero?} #{'portrait-carousel__slide--grad' if portrait[:path] == 'winston-graduation.jpg'}",
+                    aria: { hidden: !idx.zero? },
+                    data: { portrait_carousel_target: "slide" } %>
+            <% end %>
+
+            <div class="portrait-carousel__dots" role="group" aria-label="Switch portrait photo">
+              <% portraits.each_with_index do |portrait, idx| %>
+                <button type="button"
+                        class="portrait-carousel__dot <%= 'is-active' if idx.zero? %>"
+                        aria-label="Show photo <%= idx + 1 %>: <%= portrait[:alt] %>"
+                        aria-pressed="<%= idx.zero? %>"
+                        data-portrait-carousel-target="dot"
+                        data-portrait-carousel-index-param="<%= idx %>"
+                        data-action="click->portrait-carousel#select"></button>
+              <% end %>
+            </div>
+          </div>
+        <% else %>
+          <div class="frame__img">
+            <%= image_or_todo "winston.jpg",
+                  alt: "Portrait of #{Site.name}",
+                  todo_label: "TODO: add photo (winston.jpg)",
+                  width: 800,
+                  height: 1000,
+                  fetchpriority: "high",
+                  decoding: "async" %>
+          </div>
+        <% end %>
       </div>
     </div>
 

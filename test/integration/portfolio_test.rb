@@ -58,6 +58,8 @@ class PortfolioTest < ActionDispatch::IntegrationTest
     assert_response :success
 
     assert_select "h1", /Winston/
+    assert_select ".portrait-carousel__slide", count: 2
+    assert_select ".portrait-carousel__dot", count: 2
     assert_select "#scroll-progress"
     assert_select ".lightbox"
     assert_select ".site-nav__indicator"
@@ -78,6 +80,8 @@ class PortfolioTest < ActionDispatch::IntegrationTest
     assert_select "#organisations .org-card__logo img"
     assert_select "#off-the-clock"
     assert_select "#contact"
+    assert_select "#contact button.contact__action", /Book a call/
+    assert_select ".cal-backdrop"
 
     # Raw phone number must never appear as visible text; only wa.me link is exposed.
     assert_no_match(/087784522977/, response.body)
@@ -86,6 +90,7 @@ class PortfolioTest < ActionDispatch::IntegrationTest
     # Security headers & CSP
     csp = response.headers["Content-Security-Policy"]
     assert_includes csp, "default-src 'self'"
+    assert_includes csp, "frame-src 'self' https://cal.com https://app.cal.com"
     assert_includes csp, "object-src 'none'"
     assert_includes csp, "frame-ancestors 'none'"
     assert_equal "DENY", response.headers["X-Frame-Options"]
@@ -150,8 +155,21 @@ class PortfolioTest < ActionDispatch::IntegrationTest
     get education_path(sma)
     assert_response :success
     assert_select ".edu-head__logo img"
-    assert_select ".carousel", count: 0
+    assert_select ".carousel__media img", minimum: 1
     assert_no_match(/Placeholder reel/i, response.body)
+
+    Dir.mktmpdir do |empty_dir|
+      original_root = AssetPresenceHelper.images_root
+      begin
+        AssetPresenceHelper.images_root = Pathname.new(empty_dir)
+        get education_path(sma)
+        assert_response :success
+        assert_select ".carousel", count: 0
+        assert_no_match(/Placeholder reel/i, response.body)
+      ensure
+        AssetPresenceHelper.images_root = original_root
+      end
+    end
 
     get education_path(slug: "unknown-school")
     assert_response :not_found

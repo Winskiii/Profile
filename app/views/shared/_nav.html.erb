@@ -149,6 +149,19 @@
         <% end %>
 
         <p class="cmd-dialog__group label">Quick Actions</p>
+        <% if Site.cal_url.present? %>
+          <button type="button"
+                  class="cmd-item"
+                  data-command-target="item"
+                  data-keywords="book call schedule meeting calendar cal.com"
+                  data-action="click->command#close click->cal-modal#open">
+            <span class="cmd-item__left">
+              <span class="mono text-accent">◷</span>
+              <span>Book a call</span>
+            </span>
+            <span class="mono muted">Cal.com</span>
+          </button>
+        <% end %>
         <button type="button"
                 class="cmd-item"
                 data-command-target="item"

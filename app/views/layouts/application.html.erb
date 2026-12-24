@@ -11,7 +11,10 @@
     <%= javascript_importmap_tags %>
   </head>
 
-  <body class="bg-paper text-ink" data-controller="command lightbox" data-command-email-value="<%= Site.email %>">
+  <body class="bg-paper text-ink"
+        data-controller="command lightbox cal-modal"
+        data-command-email-value="<%= Site.email %>"
+        data-cal-modal-url-value="<%= Site.cal_url %>">
     <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
     <a href="#main" class="skip-link">Skip to content</a>
     <%= render "shared/nav" %>
@@ -22,5 +25,6 @@
 
     <%= render "shared/footer" %>
     <%= render "shared/lightbox" %>
+    <%= render "shared/cal_modal" %>
   </body>
 </html>

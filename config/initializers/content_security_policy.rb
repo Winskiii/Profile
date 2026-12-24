@@ -6,6 +6,7 @@ Rails.application.configure do
     policy.base_uri        :self
     policy.form_action     :self
     policy.frame_ancestors :none
+    policy.frame_src       :self, "https://cal.com", "https://app.cal.com"
     policy.font_src        :self
     policy.img_src         :self, :data
     policy.object_src      :none

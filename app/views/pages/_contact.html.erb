@@ -16,6 +16,14 @@
           </p>
 
           <ul class="contact__links mt-8">
+            <% if Site.cal_url.present? %>
+              <li>
+                <button type="button" class="contact__action" data-action="click->cal-modal#open">
+                  <span>Book a call</span>
+                  <span class="mono inline-flex items-baseline gap-1">Cal.com <%= arrow_mark %></span>
+                </button>
+              </li>
+            <% end %>
             <li>
               <a href="<%= Site.whatsapp_url %>" target="_blank" rel="noopener noreferrer">
                 <span>Chat on WhatsApp</span>

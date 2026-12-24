@@ -15,6 +15,7 @@ shared:
   github_url: "https://github.com/Winskiii"
   # Only the wa.me link is ever rendered, never the raw number.
   whatsapp_url: "https://wa.me/6287784522977"
+  cal_url: "https://cal.com/winston-juliand-wjs20"
   # About section (first person, plain language). One string per paragraph.
   about:
     - "I studied Computer Science at Institut Teknologi Sepuluh Nopember (ITS) in Surabaya and finished with a GPA of 3.36/4.00. Now I'm IT staff at Duniatex Group, writing SAP ABAP finance reports: payment proposals and payment transactions built on REGUP, LFA1 and ACDOCA."
