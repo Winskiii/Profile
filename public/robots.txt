@@ -1,6 +1,5 @@
 # Allow search engine crawlers to index the portfolio.
-# TODO: replace the domain below when you configure your real domain in config/site.yml.
 User-agent: *
 Allow: /
 
-Sitemap: https://winston-sitranata.example/sitemap.xml
+Sitemap: https://winstonjs.dev/sitemap.xml
