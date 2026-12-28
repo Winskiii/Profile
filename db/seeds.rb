@@ -36,17 +36,17 @@ upsert Experience, { company: "Duniatex Group", role: "IT Staff" },
 upsert Experience, { company: "Tagih.in", role: "Founder & Web Developer" },
   location: "Semarang",
   employment_type: "Founder",
-  starts_on: Date.new(2026, 12, 1),
+  starts_on: Date.new(2026, 11, 1),
   ends_on: nil,
   current: true,
   url: "https://tagihin-wjs.vercel.app/",
   repo_url: "https://github.com/Winskiii/Tagih.in",
-  summary: "Founded and built an invoicing web application with Indonesian local payments.",
+  summary: "Founded and built an invoicing and split-bill web application.",
   position: 2,
   bullets: [
-    "Founded and built Tagih.in (tagihin-wjs.vercel.app) using Next.js, TypeScript, Supabase and Tailwind CSS for creating and managing client invoices.",
-    "Integrated Indonesian local payment options (QRIS, virtual accounts, e-wallets and cards) alongside an overview of outstanding balances.",
-    "Implemented PDF invoice generation (@react-pdf/renderer), drag-and-drop line items (@dnd-kit), automated tests (Vitest) and production deployment on Vercel."
+    "Founded and built Tagih.in (tagihin-wjs.vercel.app) with Next.js 15, Server Actions, TypeScript and Tailwind CSS for invoice generation, management and split-bill tracking on Vercel.",
+    "Architected persistence, file storage and Google OAuth authentication on Supabase (PostgreSQL), with Upstash Redis rate limiting and Sentry error tracking.",
+    "Built automated A4 PDF invoice/receipt generation (pdfkit), transactional emails via Resend SMTP, and Xendit/Stripe payment workflows with AI-assisted receipt photo parsing."
   ]
 
 upsert Experience, { company: "Alivia Residence", role: "Intern" },
@@ -224,11 +224,11 @@ upsert Project, { slug: "ar-waste-sorting-game" },
 # ---------------------------------------------------------------------------
 [
   [ "SAP", [ "SAP ABAP", "Eclipse ADT", "ALV Reports", "Dialog Programming", "Smart Forms", "BDC", "RFC/BAPI", "Data Dictionary", "Open SQL" ] ],
-  [ "Web", [ "React", "Next.js", "Rust", "Ruby", "Laravel", "TypeScript", "Vite", "Tailwind CSS", "Chakra UI", "Framer Motion", "Cloudflare Workers", "SEO" ] ],
-  [ "Data & AI", [ "Python", "SQL", "Machine learning classification", "YOLO object detection", "Roboflow", "Ray Tune" ] ],
-  [ "Security & Process", [ "SDLC governance", "SSDLC", "OWASP Top 10", "Requirements analysis" ] ],
+  [ "Web", [ "React", "Next.js", "TypeScript", "Ruby", "Ruby on Rails", "Laravel", "Django", "Rust", "Vite", "Tailwind CSS", "Chakra UI", "Framer Motion", "Supabase", "Upstash Redis", "Sentry", "Stripe", "Xendit", "Resend", "Vercel", "Cloudflare Workers", "SEO" ] ],
+  [ "Data & AI", [ "Python", "SQL", "Machine learning classification", "Time Series", "YOLO object detection", "Small Language Models", "MCP (Model Context Protocol)", "Roboflow", "Ray Tune" ] ],
+  [ "Security & Process", [ "SDLC governance", "SSDLC", "OWASP Top 10", "Requirements analysis", "Microservices" ] ],
   [ "Design & Media", [ "Figma (UI/UX prototyping, design systems, user flow mapping)", "Photography", "Video editing" ] ],
-  [ "Software used", [ "Antigravity", "Figma", "SAP", "BurpSuite", "OWASP ZAP 2.17.0", "Adobe (Photoshop, Premiere Pro, Lightroom, Acrobat)", "Anaconda", "Android Studio", "Blender", "MySQL", "PostgreSQL", "HeidiSQL", "MongoDB", "XAMPP", "Postman", "Eclipse IDE", "LiClipse", "Docker", "Unity", "Canva" ] ],
+  [ "Software used", [ "Antigravity", "Claude Code", "Figma", "SAP", "BurpSuite", "OWASP ZAP 2.17.0", "Adobe (Photoshop, Premiere Pro, Lightroom, Acrobat)", "Anaconda", "Android Studio", "Blender", "MySQL", "PostgreSQL", "HeidiSQL", "MongoDB", "XAMPP", "Postman", "Eclipse IDE", "LiClipse", "Docker", "Kubernetes", "Istio", "Unity", "Canva" ] ],
   [ "Working style", [ "Leadership", "Teamwork", "Team management", "Problem solving", "Public speaking" ] ]
 ].each_with_index do |(name, items), index|
   upsert SkillGroup, { name: name }, items: items, position: index + 1
@@ -267,8 +267,8 @@ upsert Education, { school: "Short courses", degree: "Completed in 2026" },
   location: nil,
   starts_on: nil,
   ends_on: nil,
-  note: "8 verified credentials",
-  description: "Eight short courses and verified credentials completed in 2026 across UI/UX design, JavaScript, HTML, SQL, AI ethics, cybersecurity, IoT and business.",
+  note: "10 verified credentials",
+  description: "Ten short courses and verified credentials completed in 2026 across Django, Microservices & Kubernetes (Istio), UI/UX design, JavaScript, HTML, SQL, AI ethics, cybersecurity, IoT and business.",
   highlights: [
     {
       "title" => "Introduction to Graphic Design; Basics of UI/UX",
@@ -317,6 +317,18 @@ upsert Education, { school: "Short courses", degree: "Completed in 2026" },
       "issuer" => "Kaggle Learn",
       "url" => "https://www.kaggle.com/learn/certification/winstonjuliands/intro-to-ai-ethics",
       "image" => "certs8.png"
+    },
+    {
+      "title" => "Getting started with Microservices with Istio and IBM Cloud Kubernetes Service",
+      "issuer" => "IBM / Cognitive Class",
+      "url" => "https://courses.cognitiveclass.ai/certificates/bd41bd65db2541178cfb52f7a09b6258",
+      "image" => "certs9.png"
+    },
+    {
+      "title" => "Build a Personal Movie Recommender with Django",
+      "issuer" => "IBM / Cognitive Class",
+      "url" => "https://courses.cognitiveclass.ai/certificates/78185d62fe844b42be80a1a0ffc82f30",
+      "image" => "certs10.png"
     }
   ],
   position: 3
