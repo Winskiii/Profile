@@ -4,6 +4,7 @@ Rails.application.configure do
   config.content_security_policy do |policy|
     policy.default_src     :self
     policy.base_uri        :self
+    policy.connect_src     :self
     policy.form_action     :self
     policy.frame_ancestors :none
     policy.frame_src       :self, "https://cal.com", "https://app.cal.com"

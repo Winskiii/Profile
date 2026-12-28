@@ -72,7 +72,7 @@
                           data-lightbox-index="<%= photo_idx %>"
                           data-lightbox-src="<%= image_path(photo[:asset_path]) %>"
                           data-lightbox-caption="<%= [ photo[:title], photo[:issuer] ].compact_blank.join(' — ') %>"
-                          data-lightbox-url="<%= photo[:url] %>"
+                          data-lightbox-url="<%= safe_external_url(photo[:url]) %>"
                           data-action="click->lightbox#open">
                     <div class="carousel__media">
                       <%= image_tag photo[:asset_path],
@@ -145,8 +145,8 @@
                     <span>
                       <strong><%= item["title"] %></strong><% if item["issuer"].present? %> <span class="muted">&mdash; <%= item["issuer"] %></span><% end %>
                     </span>
-                    <% if item["url"].present? %>
-                      <%= link_to item["url"], class: "link mono inline-flex items-baseline gap-1", target: "_blank", rel: "noopener noreferrer" do %>
+                    <% if (credential_url = safe_external_url(item["url"])) %>
+                      <%= link_to credential_url, class: "link mono inline-flex items-baseline gap-1", target: "_blank", rel: "noopener noreferrer" do %>
                         <span>Verify credential</span>
                         <%= external_mark %>
                       <% end %>

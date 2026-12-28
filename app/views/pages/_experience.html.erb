@@ -15,10 +15,18 @@
               <p class="label">
                 <%= [ exp.employment_type, exp.location ].compact_blank.join(" · ") %>
               </p>
-              <% if exp.url.present? %>
+              <% if (live_url = safe_external_url(exp.url)) %>
                 <p class="mono mt-2">
-                  <%= link_to exp.url, class: "link inline-flex items-baseline gap-1", target: "_blank", rel: "noopener noreferrer" do %>
-                    <span><%= exp.url.sub(%r{\Ahttps?://}, "").chomp("/") %></span>
+                  <%= link_to live_url, class: "link inline-flex items-baseline gap-1", target: "_blank", rel: "noopener noreferrer" do %>
+                    <span><%= live_url.sub(%r{\Ahttps?://}, "").chomp("/") %></span>
+                    <%= external_mark %>
+                  <% end %>
+                </p>
+              <% end %>
+              <% if (repo_url = safe_external_url(exp.repo_url)) %>
+                <p class="mono mt-1">
+                  <%= link_to repo_url, class: "link muted inline-flex items-baseline gap-1", target: "_blank", rel: "noopener noreferrer" do %>
+                    <span>GitHub repo</span>
                     <%= external_mark %>
                   <% end %>
                 </p>

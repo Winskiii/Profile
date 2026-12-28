@@ -22,14 +22,31 @@ upsert Experience, { company: "Duniatex Group", role: "IT Staff" },
   starts_on: Date.new(2026, 12, 1),
   ends_on: nil,
   current: true,
-  url: nil,
-  summary: "SAP ABAP reporting for finance.",
+  url: "https://dpfscheduling.duniatex.com/",
+  repo_url: "https://github.com/ivanbudiono/Scheduling-DPF",
+  summary: "SAP ABAP financial reporting and internal Laravel web development.",
   position: 1,
   bullets: [
-    "Built and enhanced a custom SAP ABAP reporting program for Payment Proposal and Payment Transaction reports.",
-    "Pulled payment, vendor and accounting data from the standard tables REGUP, LFA1 and ACDOCA using Open SQL and internal tables.",
-    "Designed and customised an ALV report using ALV Function Modules with 12 output fields, including Company Code, Payment Order, vendor information, Document Number, Amount, Currency, Payment Date and Payment Document.",
-    "Added selection-screen filters (Company Code, Payment Order, Run Date, Identification ID, Vendor Number), Payment Order number formatting and vendor master data lookups."
+    "Built and enhanced a custom SAP ABAP reporting program for Payment Proposal and Payment Transaction reports, pulling payment, vendor and accounting data from REGUP, LFA1 and ACDOCA via Open SQL and internal tables.",
+    "Designed a 12-field ALV report using ALV Function Modules with selection-screen filters (Company Code, Payment Order, Run Date, Identification ID, Vendor Number), Payment Order formatting and vendor master data integration.",
+    "Developed and maintained Duniatex's internal DPF Scheduling web application in Laravel (dpfscheduling.duniatex.com) to manage and track production scheduling workflows.",
+    "Implemented authenticated Laravel application modules, database-backed scheduling views and ongoing feature updates in collaboration with the internal IT team."
+  ]
+
+upsert Experience, { company: "Tagih.in", role: "Founder & Web Developer" },
+  location: "Semarang",
+  employment_type: "Founder",
+  starts_on: Date.new(2026, 12, 1),
+  ends_on: nil,
+  current: true,
+  url: "https://tagihin-wjs.vercel.app/",
+  repo_url: "https://github.com/Winskiii/Tagih.in",
+  summary: "Founded and built an invoicing web application with Indonesian local payments.",
+  position: 2,
+  bullets: [
+    "Founded and built Tagih.in (tagihin-wjs.vercel.app) using Next.js, TypeScript, Supabase and Tailwind CSS for creating and managing client invoices.",
+    "Integrated Indonesian local payment options (QRIS, virtual accounts, e-wallets and cards) alongside an overview of outstanding balances.",
+    "Implemented PDF invoice generation (@react-pdf/renderer), drag-and-drop line items (@dnd-kit), automated tests (Vitest) and production deployment on Vercel."
   ]
 
 upsert Experience, { company: "Alivia Residence", role: "Intern" },
@@ -39,8 +56,9 @@ upsert Experience, { company: "Alivia Residence", role: "Intern" },
   ends_on: Date.new(2026, 7, 1),
   current: false,
   url: "https://aliviaresidence.com",
+  repo_url: "https://github.com/Winskiii/AliviaResidence",
   summary: "Designed, built and shipped the company's real estate website.",
-  position: 2,
+  position: 3,
   bullets: [
     "Designed and built the production real estate website in React, Vite, Tailwind CSS and Framer Motion: listings, unit specs, image galleries and WhatsApp inquiries.",
     "Set up SEO with React Router, React Helmet Async, per-page metadata, canonical URLs, a sitemap, robots.txt and Open Graph tags.",
@@ -55,8 +73,9 @@ upsert Experience, { company: "PT PLN Nusantara Power", role: "Intern" },
   ends_on: Date.new(2025, 11, 1),
   current: false,
   url: nil,
-  summary: "Security governance for the software development lifecycle. secure sdlc gudileine for a Generation company subholding of PT PLN Persero",
-  position: 3,
+  repo_url: nil,
+  summary: "Security governance for the software development lifecycle.",
+  position: 4,
   bullets: [
     "Wrote Secure SDLC (SSDLC) guidelines for a Generation Company Subholding of PT PLN (Persero).",
     "Added security controls to the forms teams fill in when requesting and developing applications."
