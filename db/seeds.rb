@@ -39,12 +39,12 @@ upsert Experience, { company: "Tagih.in", role: "Founder & Web Developer" },
   starts_on: Date.new(2026, 11, 1),
   ends_on: nil,
   current: true,
-  url: "https://tagihin-wjs.vercel.app/",
-  repo_url: "https://github.com/Winskiii/Tagih.in",
+  url: "https://tagihin.winstonjs.dev",
+  repo_url: nil,
   summary: "Founded and built an invoicing and split-bill web application.",
   position: 2,
   bullets: [
-    "Founded and built Tagih.in (tagihin-wjs.vercel.app) with Next.js 15, Server Actions, TypeScript and Tailwind CSS for invoice generation, management and split-bill tracking on Vercel.",
+    "Founded and built Tagih.in (tagihin.winstonjs.dev) with Next.js 15, Server Actions, TypeScript and Tailwind CSS for invoice generation, management and split-bill tracking on Vercel.",
     "Architected persistence, file storage and Google OAuth authentication on Supabase (PostgreSQL), with Upstash Redis rate limiting and Sentry error tracking.",
     "Built automated A4 PDF invoice/receipt generation (pdfkit), transactional emails via Resend SMTP, and Xendit/Stripe payment workflows with AI-assisted receipt photo parsing."
   ]
