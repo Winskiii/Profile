@@ -28,7 +28,7 @@ upsert Experience, { company: "Duniatex Group", role: "IT Staff" },
   bullets: [
     "Built and enhanced a custom SAP ABAP reporting program for Payment Proposal and Payment Transaction reports, pulling payment, vendor and accounting data from REGUP, LFA1 and ACDOCA via Open SQL and internal tables.",
     "Designed a 12-field ALV report using ALV Function Modules with selection-screen filters (Company Code, Payment Order, Run Date, Identification ID, Vendor Number), Payment Order formatting and vendor master data integration.",
-    "Developed and maintained Duniatex's internal DPF Scheduling web application in Laravel (dpfscheduling.duniatex.com) to manage and track production scheduling workflows.",
+    "Developed, deployed on AWS Lightsail, and maintained Duniatex's internal DPF Scheduling web application in Laravel (dpfscheduling.duniatex.com) to manage and track production scheduling workflows.",
     "Implemented authenticated Laravel application modules, database-backed scheduling views and ongoing feature updates in collaboration with the internal IT team."
   ]
 
@@ -162,12 +162,32 @@ upsert Project, { slug: "road-damage-detection-app" },
   repo_url: "https://github.com/Winskiii/FP-PPB",
   live_url: "https://drive.google.com/file/d/1HUqDVVYkMxYvdkNyj7Xs_1r-fMY4RLeX/view?usp=sharing"
 
+upsert Project, { slug: "winskify" },
+  title: "Winskify",
+  kind: :web,
+  year: 2026,
+  featured: true,
+  position: 5,
+  summary: "A fast, security-hardened Spotify listening console, deep analytics dashboard, custom Smart Shuffle engine, and opt-in public showcase.",
+  description: "A lightweight Spotify listening console and deep listening analytics dashboard built as a Next.js 15 BFF with React 19, TypeScript, Tailwind CSS v4, Supabase Postgres and Upstash Redis. Designed for low RAM and bandwidth usage (~102–151 kB First Load JS, zero Canvas videos) while adding a custom Smart Shuffle engine and full 4-week, 6-month and 1-year analytics.",
+  role: "Creator & Full-Stack Developer",
+  tags: [ "Next.js 15", "React 19", "TypeScript", "Supabase", "Upstash Redis" ],
+  stack: [ "Next.js 15", "React 19", "TypeScript", "Tailwind CSS v4", "TanStack Query", "Supabase Postgres", "Upstash Redis", "Zod", "Vitest", "Playwright" ],
+  built: [
+    "Lightweight Next.js 15 BFF listening console with Spotify Web Playback SDK, TanStack Query, 25s server read cache and 7-day genre cache.",
+    "Deep listening analytics suite across 4w / 6m / 1y windows: Top Tracks, Top Artists, Top Genres, Mood Ring, 6-Axis Mood Radar, 24h Mood Swing Clock, Calendar Log, Release Eras and Replay Radar.",
+    "Custom Smart Shuffle engine and opt-in public listening showcase backed by Supabase Postgres and Upstash Redis rate limiting.",
+    "Automated quality and security checks with Vitest, Playwright (with axe-core accessibility audits), Zod validation and bundle secret scanning."
+  ],
+  repo_url: "https://github.com/Winskiii/Winskify",
+  live_url: "https://winskify.vercel.app/"
+
 upsert Project, { slug: "traffic-accident-severity" },
   title: "Traffic Accident Severity Prediction",
   kind: :ml,
   year: 2025,
   featured: false,
-  position: 5,
+  position: 6,
   summary: "Classification models that predict accident severity from 78,000+ road safety records.",
   description: "A machine learning classification project on the Kaggle \"Road Safety Analysis\" dataset, predicting how severe a traffic accident is likely to be.",
   role: "Developer (ITS Computer Science)",
@@ -185,7 +205,7 @@ upsert Project, { slug: "palm-oil-ripeness-detection" },
   kind: :ml,
   year: 2025,
   featured: true,
-  position: 6,
+  position: 7,
   summary: "YOLOv12s object detection for four ripeness classes, tuned with Ray Tune. mAP50 0.76 on the test set.",
   description: "An object detection model that classifies palm oil fruit bunches into four ripeness classes. Hyperparameters were tuned with Ray Tune.",
   role: "Developer (ITS Computer Science)",
@@ -204,7 +224,7 @@ upsert Project, { slug: "ar-waste-sorting-game" },
   kind: :ar,
   year: 2025,
   featured: false,
-  position: 7,
+  position: 8,
   summary: "A web AR \"paper toss\" game that teaches waste sorting, built with A-Frame, MindAR and CANNON.js.",
   description: "A browser-based augmented reality game: you toss items into the right bin, and the score depends on whether the waste type matches. Built for waste-sorting education.",
   role: "Developer (ITS Computer Science)",
@@ -223,11 +243,11 @@ upsert Project, { slug: "ar-waste-sorting-game" },
 # ---------------------------------------------------------------------------
 [
   [ "SAP", [ "SAP ABAP", "Eclipse ADT", "ALV Reports", "Dialog Programming", "Smart Forms", "BDC", "RFC/BAPI", "Data Dictionary", "Open SQL" ] ],
-  [ "Web", [ "React", "Next.js", "TypeScript", "Ruby", "Ruby on Rails", "Laravel", "Django", "Rust", "Vite", "Tailwind CSS", "Chakra UI", "Framer Motion", "Supabase", "Upstash Redis", "Sentry", "Stripe", "Xendit", "Resend", "Vercel", "Cloudflare Workers", "SEO" ] ],
+  [ "Web", [ "React", "Next.js", "TypeScript", "Ruby", "Ruby on Rails", "Laravel", "Django", "Rust", "Vite", "Tailwind CSS", "Chakra UI", "Framer Motion", "Supabase", "Upstash Redis", "Sentry", "Stripe", "Xendit", "Resend", "AWS Lightsail", "Vercel", "Cloudflare Workers", "SEO" ] ],
   [ "Data & AI", [ "Python", "SQL", "Machine learning classification", "Time Series", "YOLO object detection", "Small Language Models", "MCP (Model Context Protocol)", "Roboflow", "Ray Tune" ] ],
   [ "Security & Process", [ "SDLC governance", "SSDLC", "OWASP Top 10", "Requirements analysis", "Microservices" ] ],
   [ "Design & Media", [ "Figma (UI/UX prototyping, design systems, user flow mapping)", "Photography", "Video editing" ] ],
-  [ "Software used", [ "Antigravity", "Claude Code", "Figma", "SAP", "BurpSuite", "OWASP ZAP 2.17.0", "Adobe (Photoshop, Premiere Pro, Lightroom, Acrobat)", "Anaconda", "Android Studio", "Blender", "MySQL", "PostgreSQL", "HeidiSQL", "MongoDB", "XAMPP", "Postman", "Eclipse IDE", "LiClipse", "Docker", "Kubernetes", "Istio", "Unity", "Canva" ] ],
+  [ "Software used", [ "Antigravity", "Claude Code", "Figma", "SAP", "AWS Lightsail", "BurpSuite", "OWASP ZAP 2.17.0", "Adobe (Photoshop, Premiere Pro, Lightroom, Acrobat)", "Anaconda", "Android Studio", "Blender", "MySQL", "PostgreSQL", "HeidiSQL", "MongoDB", "XAMPP", "Postman", "Eclipse IDE", "LiClipse", "Docker", "Kubernetes", "Istio", "Unity", "Canva" ] ],
   [ "Working style", [ "Leadership", "Teamwork", "Team management", "Problem solving", "Public speaking" ] ]
 ].each_with_index do |(name, items), index|
   upsert SkillGroup, { name: name }, items: items, position: index + 1

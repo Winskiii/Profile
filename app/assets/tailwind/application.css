@@ -1433,7 +1433,8 @@
   .contact {
     background: var(--color-ink);
     color: var(--color-paper);
-    padding-block: clamp(4.5rem, 10vw, 9rem);
+    padding-top: clamp(5.25rem, 8vh, 6.25rem);
+    padding-bottom: clamp(2.5rem, 5vh, 3.75rem);
   }
   @media (min-width: 64rem) and (min-height: 44rem) {
     .contact--reveal {
@@ -1447,7 +1448,7 @@
   .contact .muted { color: var(--color-ink-muted); }
   .contact__email {
     font-family: var(--font-display);
-    font-size: clamp(1.5rem, 0.9rem + 2.6vw, 3.25rem);
+    font-size: clamp(1.4rem, 0.9rem + 2vw, 2.5rem);
     letter-spacing: -0.02em;
     line-height: 1.1;
     overflow-wrap: anywhere;
@@ -1459,7 +1460,7 @@
     display: flex;
     justify-content: space-between;
     align-items: baseline;
-    padding-block: 1rem;
+    padding-block: 0.7rem;
     border: 0;
     border-bottom: 1px solid var(--color-ink-rule);
     background: transparent;
@@ -1475,32 +1476,32 @@
 
   .contact__grid {
     display: grid;
-    gap: 3.5rem var(--col-gap);
-    margin-top: clamp(2.5rem, 5vw, 4.5rem);
+    gap: 2.25rem var(--col-gap);
+    margin-top: clamp(1.75rem, 3.5vh, 2.5rem);
   }
   @media (min-width: 64rem) {
     .contact__grid { grid-template-columns: minmax(0, 4fr) minmax(0, 5fr); }
   }
 
   .field { display: block; }
-  .field + .field { margin-top: 1.75rem; }
+  .field + .field { margin-top: 1.15rem; }
   .field__input {
     display: block;
     width: 100%;
-    margin-top: 0.35rem;
-    padding: 0.6rem 0;
+    margin-top: 0.25rem;
+    padding: 0.45rem 0;
     background: transparent;
     border: 0;
     border-bottom: 1px solid var(--color-ink-muted);
     border-radius: 0;
     color: var(--color-paper);
-    font-size: 1.125rem;
+    font-size: 1rem;
     font-family: var(--font-sans);
     transition: border-color 160ms var(--ease);
   }
   .field__input:hover { border-bottom-color: var(--color-paper); }
   .field__input:focus-visible { outline-offset: 4px; border-bottom-color: var(--color-paper); }
-  textarea.field__input { resize: vertical; min-height: 9rem; line-height: 1.5; }
+  textarea.field__input { resize: vertical; min-height: 5.5rem; line-height: 1.5; }
   .field__error {
     margin-top: 0.4rem;
     font-family: var(--font-mono);
@@ -1530,8 +1531,8 @@
     z-index: 2;
     background: var(--color-paper);
     border-top: 1px solid var(--color-rule);
-    padding-block: 2.25rem;
-    font-size: var(--text-small);
+    padding-block: 1.1rem;
+    font-size: 0.75rem;
   }
 
   /* --- Project detail ------------------------------------------------------- */
