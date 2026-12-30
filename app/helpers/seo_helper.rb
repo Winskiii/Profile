@@ -26,19 +26,35 @@ module SeoHelper
   end
 
   def person_json_ld
-    {
-      "@context" => "https://schema.org",
+    base = Site.base_url.to_s.chomp("/")
+    portrait_url = asset_image_exists?("winston.jpg") ? "#{base}#{image_path('winston.jpg')}" : nil
+
+    person = {
       "@type" => "Person",
+      "@id" => "#{base}/#person",
       "name" => Site.name,
+      "alternateName" => [ Site.short_name, "Winston Juliand", "Winskiii" ],
       "jobTitle" => Site.role_line,
       "description" => Site.description,
-      "url" => Site.base_url,
+      "url" => "#{base}/",
       "email" => "mailto:#{Site.email}",
-      "sameAs" => [ Site.linkedin_url, Site.github_url ].compact,
-      "alumniOf" => {
-        "@type" => "CollegeOrUniversity",
-        "name" => "Institut Teknologi Sepuluh Nopember"
-      },
+      "sameAs" => [ Site.linkedin_url, Site.github_url, Site.cal_url ].compact_blank,
+      "knowsAbout" => [
+        "SAP ABAP", "SAP BTP", "Next.js", "React", "TypeScript",
+        "Laravel", "Ruby on Rails", "PostgreSQL", "AWS Lightsail",
+        "Cloudflare Workers", "OWASP"
+      ],
+      "alumniOf" => [
+        {
+          "@type" => "CollegeOrUniversity",
+          "name" => "Institut Teknologi Sepuluh Nopember",
+          "sameAs" => "https://www.its.ac.id/"
+        },
+        {
+          "@type" => "HighSchool",
+          "name" => "SMA Kolese Loyola"
+        }
+      ],
       "worksFor" => {
         "@type" => "Organization",
         "name" => "Duniatex Group"
@@ -48,6 +64,31 @@ module SeoHelper
         "addressRegion" => "Central Java",
         "addressCountry" => "ID"
       }
+    }
+    person["image"] = portrait_url if portrait_url
+
+    {
+      "@context" => "https://schema.org",
+      "@graph" => [
+        {
+          "@type" => "WebSite",
+          "@id" => "#{base}/#website",
+          "url" => "#{base}/",
+          "name" => Site.name,
+          "description" => Site.description,
+          "inLanguage" => "en",
+          "publisher" => { "@id" => "#{base}/#person" }
+        },
+        {
+          "@type" => "ProfilePage",
+          "@id" => "#{base}/#profilepage",
+          "url" => "#{base}/",
+          "name" => "#{Site.name} — #{Site.role_line}",
+          "isPartOf" => { "@id" => "#{base}/#website" },
+          "mainEntity" => { "@id" => "#{base}/#person" }
+        },
+        person
+      ]
     }
   end
 end
