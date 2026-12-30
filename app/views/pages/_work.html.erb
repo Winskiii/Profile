@@ -1,6 +1,66 @@
 <section id="work" class="section" aria-labelledby="work-heading" data-controller="reveal">
   <div class="wrap grid-12">
-    <%= render "shared/section_label", number: "03", title: "Selected Work" %>
+    <div class="section__label">
+      <p class="label">
+        <span class="label__num">03</span><span class="label__slash" aria-hidden="true">/</span>Selected Work
+      </p>
+
+      <% if @github_contributions.present? && @github_contributions[:weeks].any? %>
+        <div class="heatmap mt-8" data-controller="heatmap" aria-label="GitHub contribution activity">
+          <div class="heatmap__head">
+            <%= link_to Site.github_url, class: "link mono heatmap__user", target: "_blank", rel: "noopener noreferrer" do %>
+              @<%= @github_contributions[:username] %> <%= external_mark %>
+            <% end %>
+            <% if @github_contributions[:total].present? %>
+              <span class="mono muted heatmap__total"><%= @github_contributions[:total] %> / yr</span>
+            <% end %>
+          </div>
+
+          <div class="heatmap__grid" role="grid" aria-label="Recent 20 weeks of GitHub contributions">
+            <div class="heatmap__weekdays mono" aria-hidden="true">
+              <span></span>
+              <span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span>
+            </div>
+
+            <% @github_contributions[:weeks].each do |week| %>
+              <div class="heatmap__week" role="row">
+                <span class="heatmap__month mono" aria-hidden="true"><%= week[:month] %></span>
+                <% week[:days].each do |day| %>
+                  <% if day %>
+                    <span class="heatmap__cell heatmap__cell--l<%= day[:level] %>"
+                          role="gridcell"
+                          tabindex="0"
+                          aria-label="<%= day[:label] %>"
+                          data-heatmap-target="cell"
+                          data-level="<%= day[:level] %>"
+                          data-label="<%= day[:label] %>"
+                          data-action="mouseenter->heatmap#showTooltip mouseleave->heatmap#hideTooltip focus->heatmap#showTooltip blur->heatmap#hideTooltip"></span>
+                  <% else %>
+                    <span class="heatmap__cell heatmap__cell--empty" aria-hidden="true"></span>
+                  <% end %>
+                <% end %>
+              </div>
+            <% end %>
+          </div>
+
+          <div class="heatmap__legend mono" aria-label="Contribution intensity legend">
+            <span>Less</span>
+            <div class="heatmap__swatches">
+              <% (0..4).each do |lvl| %>
+                <span class="heatmap__swatch heatmap__cell--l<%= lvl %>"
+                      data-heatmap-target="legend"
+                      data-level="<%= lvl %>"
+                      data-action="mouseenter->heatmap#highlightLevel mouseleave->heatmap#clearHighlight"
+                      title="Level <%= lvl %>"></span>
+              <% end %>
+            </div>
+            <span>More</span>
+          </div>
+
+          <div class="heatmap__tooltip mono" data-heatmap-target="tooltip" role="tooltip" hidden></div>
+        </div>
+      <% end %>
+    </div>
 
     <div class="section__body">
       <h2 id="work-heading" class="sr-only">Selected Work</h2>

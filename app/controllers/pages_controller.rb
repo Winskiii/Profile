@@ -7,6 +7,7 @@ class PagesController < ApplicationController
     @skill_groups = SkillGroup.ordered
     @educations = Education.ordered
     @organizations = Organization.ordered
+    @github_contributions = GithubContributions.fetch
     @message = Message.new
   end
 end

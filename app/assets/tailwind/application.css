@@ -1003,6 +1003,128 @@
     background: currentColor;
   }
 
+  /* --- Vertical GitHub Heatmap under 03 / Selected Work (Bklit style) ------ */
+  .heatmap {
+    position: relative;
+    max-width: 14.5rem;
+    padding-block: 0.9rem;
+    border-top: 1px solid var(--color-rule);
+    border-bottom: 1px solid var(--color-rule);
+    --hm-0: var(--color-paper-deep);
+    --hm-1: color-mix(in oklch, var(--color-accent) 32%, var(--color-paper-deep));
+    --hm-2: color-mix(in oklch, var(--color-accent) 58%, var(--color-paper-deep));
+    --hm-3: color-mix(in oklch, var(--color-accent) 80%, var(--color-paper-deep));
+    --hm-4: var(--color-accent);
+  }
+  .heatmap__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.7rem;
+  }
+  .heatmap__user,
+  .heatmap__total {
+    font-size: 0.7rem;
+    letter-spacing: 0.04em;
+  }
+
+  .heatmap__grid {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .heatmap__weekdays,
+  .heatmap__week {
+    display: grid;
+    grid-template-columns: 1.75rem repeat(7, 1fr);
+    align-items: center;
+    gap: 3px;
+  }
+  .heatmap__weekdays span {
+    font-size: 0.625rem;
+    text-align: center;
+    color: var(--color-muted);
+    padding-bottom: 2px;
+  }
+  .heatmap__month {
+    font-size: 0.625rem;
+    letter-spacing: 0.02em;
+    color: var(--color-muted);
+    line-height: 1;
+  }
+
+  .heatmap__cell {
+    display: block;
+    aspect-ratio: 1 / 1;
+    width: 100%;
+    border-radius: 2px;
+    border: 1px solid color-mix(in srgb, var(--color-ink) 7%, transparent);
+    transition: transform 140ms var(--ease), opacity 180ms var(--ease), border-color 140ms var(--ease);
+    cursor: pointer;
+  }
+  .heatmap__cell:hover,
+  .heatmap__cell:focus-visible {
+    transform: scale(1.22);
+    border-color: var(--color-ink);
+    z-index: 2;
+  }
+  .heatmap__cell--empty {
+    background: transparent;
+    border-color: transparent;
+    cursor: default;
+  }
+  .heatmap__cell--l0 { background: var(--hm-0); }
+  .heatmap__cell--l1 { background: var(--hm-1); }
+  .heatmap__cell--l2 { background: var(--hm-2); }
+  .heatmap__cell--l3 { background: var(--hm-3); }
+  .heatmap__cell--l4 { background: var(--hm-4); }
+
+  .heatmap--filtering .heatmap__cell:not(.is-highlighted):not(.heatmap__cell--empty) {
+    opacity: 0.18;
+  }
+  .heatmap--filtering .heatmap__cell.is-highlighted {
+    border-color: var(--color-ink);
+  }
+
+  .heatmap__legend {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.4rem;
+    margin-top: 0.75rem;
+    font-size: 0.65rem;
+    color: var(--color-muted);
+  }
+  .heatmap__swatches {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+  }
+  .heatmap__swatch {
+    width: 0.68rem;
+    height: 0.68rem;
+    border-radius: 2px;
+    border: 1px solid color-mix(in srgb, var(--color-ink) 10%, transparent);
+    cursor: pointer;
+    transition: transform 140ms var(--ease);
+  }
+  .heatmap__swatch:hover { transform: scale(1.2); }
+
+  .heatmap__tooltip {
+    position: absolute;
+    z-index: 30;
+    transform: translate(-50%, -100%);
+    padding: 0.35rem 0.6rem;
+    background: var(--color-ink);
+    color: var(--color-paper);
+    border-radius: var(--radius-sm);
+    font-size: 0.6875rem;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+  .heatmap__tooltip[hidden] { display: none; }
+
   /* --- Work index ------------------------------------------------------------ */
   .lead-project {
     display: block;
@@ -1390,11 +1512,48 @@
     overflow: hidden;
   }
 
-  /* --- Footer --------------------------------------------------------------- */
+  /* --- Footer (curtain revealing footer like afternow.co) ------------------ */
+  main#main {
+    position: relative;
+    z-index: 2;
+    background: var(--color-paper);
+  }
+
   .site-footer {
-    padding-block: 2rem 2.5rem;
+    background: var(--color-paper-deep);
+    color: var(--color-ink);
+    border-top: 1px solid var(--color-rule);
+    padding-block: clamp(3rem, 7vw, 5.5rem) 2.25rem;
     font-size: var(--text-small);
-    color: var(--color-muted);
+  }
+  .site-footer--reveal {
+    position: sticky;
+    bottom: 0;
+    z-index: 1;
+  }
+  .site-footer__hero {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.5rem 2.5rem;
+    padding-bottom: clamp(2rem, 4vw, 3.25rem);
+    border-bottom: 1px solid var(--color-rule);
+  }
+  .site-footer__signoff {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 1rem + 3.4vw, 4.25rem);
+    font-weight: 360;
+    line-height: 0.98;
+    letter-spacing: -0.025em;
+  }
+  .site-footer__bottom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem 2rem;
+    padding-top: 1.5rem;
   }
 
   /* --- Project detail ------------------------------------------------------- */
@@ -1906,6 +2065,7 @@
   .vreel { overflow-y: auto; }
   .vreel__track { animation: none; }
   .vreel__group[aria-hidden="true"] { display: none; }
+  .site-footer--reveal { position: static; }
 }
 
 /* ==========================================================================

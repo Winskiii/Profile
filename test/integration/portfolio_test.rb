@@ -71,6 +71,9 @@ class PortfolioTest < ActionDispatch::IntegrationTest
     assert_select "#about"
     assert_select "#experience", /Duniatex Group/
     assert_select "#work", /Alivia Residence Website/
+    assert_select "#work .heatmap__cell", minimum: 70
+    assert_select "#work .heatmap__swatch", count: 5
+    assert_select "footer.site-footer--reveal"
     assert_select "#work .work-preview", count: 0
     assert_select "#skills", /SAP ABAP/
     assert_select "#skills .vreel__icon", minimum: 20

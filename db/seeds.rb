@@ -23,7 +23,6 @@ upsert Experience, { company: "Duniatex Group", role: "IT Staff" },
   ends_on: nil,
   current: true,
   url: "https://dpfscheduling.duniatex.com/",
-  repo_url: "https://github.com/ivanbudiono/Scheduling-DPF",
   summary: "SAP ABAP financial reporting and internal Laravel web development.",
   position: 1,
   bullets: [
