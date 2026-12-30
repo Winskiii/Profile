@@ -1,32 +1,13 @@
-<footer class="site-footer site-footer--reveal">
-  <div class="wrap">
-    <div class="site-footer__hero">
-      <div>
-        <p class="label">Colophon</p>
-        <p class="site-footer__signoff mt-3"><%= Site.name %></p>
-        <p class="muted mt-2 text-small"><%= Site.role_line %> &middot; <%= Site.location_label %></p>
-      </div>
-
-      <div class="site-footer__cta">
-        <a href="#top" class="link-plain mono">
-          <span>Back to top</span>
-          <span aria-hidden="true">&uarr;</span>
-        </a>
-      </div>
-    </div>
-
-    <div class="site-footer__bottom">
-      <p class="mono muted">
-        &copy; <%= Time.current.year %> <%= Site.name %>. Built with Ruby on Rails.
-      </p>
-      <div class="flex flex-wrap items-baseline gap-x-6 gap-y-2 mono">
-        <%= link_to "Résumé", resume_path, class: "link", data: { turbo: false } %>
-        <% if Site.cal_url.present? %>
-          <button type="button" class="link cursor-pointer bg-transparent border-0 p-0 font-inherit" data-action="click->cal-modal#open">Book a call</button>
-        <% end %>
-        <%= link_to "GitHub", Site.github_url, class: "link", target: "_blank", rel: "noopener noreferrer" %>
-        <%= link_to "LinkedIn", Site.linkedin_url, class: "link", target: "_blank", rel: "noopener noreferrer" %>
-      </div>
+<footer class="site-footer">
+  <div class="wrap flex flex-wrap items-baseline justify-between gap-x-8 gap-y-3">
+    <p class="mono muted">
+      &copy; <%= Time.current.year %> <%= Site.name %>. Built with Ruby on Rails.
+    </p>
+    <div class="flex flex-wrap items-baseline gap-x-6 gap-y-2 mono">
+      <%= link_to "Résumé", resume_path, class: "link", data: { turbo: false } %>
+      <%= link_to "GitHub", Site.github_url, class: "link", target: "_blank", rel: "noopener noreferrer" %>
+      <%= link_to "LinkedIn", Site.linkedin_url, class: "link", target: "_blank", rel: "noopener noreferrer" %>
+      <a href="#top" class="link-plain">Top &uarr;</a>
     </div>
   </div>
 </footer>
